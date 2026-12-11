@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="color-scheme" content="dark"><meta name="description" content="رَسا؛ سامانه مدیریت و تحلیل مطالعه، محصول برند ay"><meta name="author" content="ay"><meta name="application-name" content="Rasa by ay"><title>رَسا ۵.۷ | Stable Intelligence Edition · ay</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111d2e;--panel2:#15243a;--line:#263951;--text:#edf4fc;--muted:#91a4ba;--mint:#76e2c2;--blue:#9ab8ff;--gold:#e4c78c;--red:#ff899b;--shadow:0 16px 42px #0003}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#23425a66,transparent 35%),radial-gradient(ellipse at 0 45%,#34406b22,transparent 30%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.65;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.app{max-width:1180px;margin:auto;padding:22px 20px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 18px;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#1c3446,#101b2c);border:1px solid #76e2c266;color:#9cf0d8;font-family:Georgia,serif;font-size:27px;font-weight:800;font-style:italic;letter-spacing:-3px;text-indent:-3px;box-shadow:0 8px 26px #76e2c222,inset 0 1px #ffffff18;position:relative;direction:ltr}.logo:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--mint);right:9px;top:9px;box-shadow:0 0 10px #76e2c2}.brand h1{font-size:21px;margin:0}.brand p{margin:0;color:var(--muted);font-size:11px}.brand .byline{color:#a7d9ce;font-size:10px;letter-spacing:.5px;direction:ltr;text-align:right}.app-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 2px 0;padding:14px 4px 0;border-top:1px solid #ffffff12;color:var(--muted);font-size:10px}.app-footer b{color:#a7d9ce;direction:ltr;letter-spacing:1px}.print-brandline{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #d6e2e8;padding-bottom:5mm;margin-bottom:6mm}.print-brandmark{display:flex;align-items:center;gap:9px;direction:ltr;color:#173c3b;font:italic 800 24pt Georgia,serif;letter-spacing:-2px}.print-brandmark span{display:inline-grid;place-items:center;width:13mm;height:13mm;border-radius:4mm;background:#e4f6ef;border:1px solid #8ccfba}.print-brandcopy{direction:rtl;text-align:right;font-size:9pt;color:#536174}.print-brandcopy b{display:block;color:#173c3b;font-size:11pt}.topmeta{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:13px;background:#111e30;padding:7px 12px;text-align:center}.pill b{display:block;font-size:17px;direction:ltr;font-variant-numeric:tabular-nums}.pill small{color:var(--muted);font-size:10px}
+.nav{display:flex;gap:7px;padding:5px;margin:17px 0;background:#101c2dbb;border:1px solid #ffffff12;border-radius:15px;overflow:auto;scrollbar-width:none}.nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:10px;padding:8px 15px;font-size:12px}.nav button.active{background:#76e2c21b;border-color:#76e2c23d;color:var(--text)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.card{min-width:0;position:relative;background:linear-gradient(145deg,#17263b,#101b2c);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}.card h2{font-size:14px;margin:0 0 13px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.muted,.hint{color:var(--muted);font-size:11px}.timer{text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#76e2c21a,transparent 54%),linear-gradient(145deg,#192c41,#111d2e)}.status{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#73849a}.dot.live{background:var(--mint);box-shadow:0 0 10px #76e2c2}.digits{font-size:clamp(48px,7vw,72px);line-height:1.3;font-weight:800;letter-spacing:2px;direction:ltr;font-variant-numeric:tabular-nums;margin:12px 0 2px;background:linear-gradient(#fff,#a9c5d4);background-clip:text;color:transparent}.timerlabel{font-size:11px;color:var(--muted)}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:right;margin:17px 0}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b1727;color:var(--text);padding:10px 11px;font-size:12px;min-width:0}.field textarea{resize:vertical;min-height:70px}.field input:disabled,.field select:disabled,.field textarea:disabled{opacity:.65}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:10px;background:linear-gradient(135deg,#8af0cf,#59c9ad);color:#08231d;padding:9px 16px;font-weight:800;font-size:12px}.btn.secondary{background:#2b4059;color:var(--text)}.btn.danger{background:#583342;color:#ffe7eb}.btn:disabled{opacity:.38;cursor:not-allowed}.btn.small{padding:6px 10px;font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#0d1929;border:1px solid #ffffff10;border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat em{font-size:10px;color:var(--mint);font-style:normal}.progress{height:7px;border-radius:20px;background:#ffffff16;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:20px;transition:width .25s}
+.monthhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.monthhead b{font-size:13px}.monthhead button{width:31px;height:31px;border-radius:9px;border:1px solid var(--line);background:#0d1929;color:var(--text)}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekdays span{font-size:10px;color:var(--muted);padding:4px 0}.day{min-height:38px;border:1px solid transparent;background:#0d1929;color:var(--text);border-radius:9px;font-size:11px;padding:4px 0;position:relative}.day.dim{opacity:.28}.day.today{border-color:var(--blue)}.day.selected{background:#17443d;border-color:var(--mint);color:var(--mint);font-weight:800}.day.has:after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--mint)}.chart{height:145px;display:flex;align-items:stretch;gap:8px;border-bottom:1px solid var(--line);padding:8px 0 0}.barcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}.barcol i{width:min(27px,75%);min-height:2px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--mint),#4c91b7)}.barcol small,.barcol b{font-size:9px;color:var(--muted);white-space:nowrap}.barcol b{color:var(--text);direction:ltr;font-weight:500}.subjectrow{display:grid;grid-template-columns:75px 1fr 52px;gap:8px;align-items:center;margin:10px 0;font-size:11px}.track{height:7px;background:#ffffff17;border-radius:20px;overflow:hidden}.track i{display:block;height:100%;background:var(--blue);border-radius:20px}.subjectrow b{text-align:left;direction:ltr;font-weight:500}.daily-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.daily-card{background:#0d1929;border:1px solid #ffffff12;border-radius:14px;padding:12px;min-width:0}.daily-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.daily-top b{font-size:12px}.daily-top small{font-size:10px;color:var(--muted)}.daily-time{font-size:25px;font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;margin:7px 0 2px}.daily-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.daily-metrics span{background:#17263a;border-radius:8px;padding:6px 4px;text-align:center;font-size:10px;color:var(--muted)}.daily-metrics b{display:block;color:var(--text);font-size:12px}.daily-subjects{font-size:10px;color:var(--muted);margin:8px 0;min-height:18px;overflow-wrap:anywhere}.daily-progress{height:5px;background:#ffffff14;border-radius:10px;overflow:hidden}.daily-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--blue))}.daily-open{margin-top:8px;border:0;background:transparent;color:var(--mint);font-size:10px;padding:3px 0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #ffffff12}th{color:var(--muted);font-weight:500}.empty{text-align:center;color:var(--muted);padding:22px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.note{font-size:11px;color:var(--muted);margin:10px 0 0}.daydetail{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff12}.sessionline{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:7px 0;border-bottom:1px solid #ffffff0b}.sessionline span:last-child{color:var(--muted);white-space:nowrap}.mobile-nav{display:none}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#20354b;border:1px solid #ffffff22;border-radius:12px;padding:9px 15px;font-size:12px;z-index:20;transition:.2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modalback.show{display:flex}.modal{width:min(440px,100%);background:#142238;border:1px solid var(--line);border-radius:18px;padding:18px}.modal h3{margin:0 0 12px;font-size:15px}.modal .field{margin:10px 0}
+@media(max-width:820px){.app{padding:14px 12px 95px}.grid,.two{grid-template-columns:1fr}.top{padding-bottom:13px}.topmeta .datepill{display:none}.nav{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;justify-content:space-around;gap:2px;background:#0b1727ed;border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;justify-items:center;gap:1px;padding:3px 8px}.mobile-nav button.active{color:var(--mint)}}
+@media(max-width:650px){.daily-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.daily-grid{grid-template-columns:1fr}}\n@media(max-width:440px){.brand h1{font-size:18px}.logo{width:44px;height:44px;font-size:24px}.pill{padding:6px 9px}.pill b{font-size:15px}.form{grid-template-columns:1fr}.digits{font-size:49px}.card{padding:15px}.day{min-height:34px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Rasa 3.3 visual refinement */
+:root{--mint:#79e8c8;--blue:#a8bdff;--line:#2b405b;--shadow:0 18px 48px #0004}
+.card{background:linear-gradient(145deg,#192b42 0%,#111d2e 72%);border-color:#31465f;box-shadow:0 12px 32px #0002;transition:border-color .18s,transform .18s}
+.card:hover{border-color:#49617c}
+.btn{box-shadow:0 5px 16px #59c9ad20;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}
+.nav{border-color:#2b405b;background:#0e1a2b}.nav button.active{box-shadow:inset 0 0 0 1px #76e2c222}
+.heat-wrap{margin-top:22px;padding-top:16px;border-top:1px solid #ffffff12}.heatmap{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;direction:ltr;align-items:stretch}.heat-cell{aspect-ratio:1;border-radius:5px;background:#1a2a3d;border:1px solid #ffffff08;min-width:0;padding:0;cursor:pointer;transition:transform .15s,border-color .15s}.heat-cell:hover{transform:scale(1.12);border-color:#ffffff70}.heat-cell:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.heat0{background:#1a2a3d}.heat1{background:#245448}.heat2{background:#287b66}.heat3{background:#42b18e}.heat4{background:#8af0cf}.heatmap-labels{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;direction:ltr;margin-bottom:5px}.heatmap-labels span{font-size:9px;color:var(--muted);text-align:center}.heat-legend{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:9px;color:var(--muted);font-size:10px}.heat-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.level{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px}.level.weak{background:#ff899b22;color:#ff9eae}.level.medium{background:#e4c78c22;color:#e4c78c}.level.good{background:#76e2c222;color:#76e2c2}.analysis-row{display:grid;grid-template-columns:95px 1fr 70px;gap:9px;align-items:center;margin:12px 0;font-size:11px}.analysis-row .track{height:8px}.master-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:11px}.master-row small{display:block;color:var(--muted)}
+@media(max-width:820px){.heatmap{gap:4px}.mobile-nav{overflow-x:auto;justify-content:flex-start}.mobile-nav button{min-width:58px;flex:1;padding-inline:4px}}
+@media(max-width:480px){.heatmap{gap:2px}.heat-cell{border-radius:3px}.analysis-row{grid-template-columns:78px 1fr 56px}}
+
+/* Rasa 3.5 visual refinement */
+:root{--mint:#78f0cb;--blue:#9bbcff;--panel-glow:#19334a}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;animation:riseIn .42s both}
+.card:hover{border-color:#52718d;box-shadow:0 18px 48px #0005,0 0 0 1px #76e2c20b;transform:translateY(-2px)}
+.btn{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;box-shadow:0 5px 16px #76e2c218}
+.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.nav button,.mobile-nav button{transition:background .18s,color .18s}
+.smart-card{overflow:hidden;background:radial-gradient(ellipse at 100% 0,#76e2c21a,transparent 42%),linear-gradient(135deg,#182b41,#101b2c)}
+.smart-badge{font-size:9px;letter-spacing:1.2px;color:var(--mint);border:1px solid #76e2c244;background:#76e2c20d;border-radius:20px;padding:5px 9px;direction:ltr}
+.smart-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.smart-item{padding:13px;border:1px solid #ffffff12;background:#0c1929a8;border-radius:14px;min-width:0}
+.smart-item small,.smart-item span{display:block;color:var(--muted);font-size:10px}
+.smart-item b{display:block;font-size:clamp(16px,2.4vw,23px);margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insight-box{display:flex;align-items:center;gap:11px;margin-top:12px;padding:12px 14px;border:1px solid #76e2c22a;background:linear-gradient(90deg,#76e2c212,#9ab8ff0a);border-radius:13px}
+.insight-icon{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#76e2c21c;color:var(--mint);font-size:18px}
+.insight-box p{margin:0;font-size:11px;color:#d9e8f5}
+.weekly-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.weekly-kpi{background:#0d1929;border:1px solid #ffffff12;border-radius:12px;padding:11px}
+.weekly-kpi small{display:block;color:var(--muted);font-size:10px}.weekly-kpi b{display:block;font-size:19px;margin-top:3px}
+@keyframes riseIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.smart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-preview{grid-template-columns:repeat(2,minmax(0,1fr))}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@page{size:A4;margin:12mm}@media print{body{background:#fff!important;color:#172033!important;font-family:Tahoma,sans-serif!important}.app{display:block!important;padding:0!important;max-width:none!important}.app>header,.app>.nav,.app>.page:not(#reports){display:none!important}#reports{display:block!important}#reports>*:not(#weeklyPrint){display:none!important}.mobile-nav,.toast,.modalback{display:none!important}#weeklyPrint{display:block!important;direction:rtl;color:#172033;padding:8mm 6mm;font-size:12pt}#weeklyPrint h1{font-size:22pt;margin:0 0 5mm}#weeklyPrint h2{font-size:14pt;margin:8mm 0 3mm}#weeklyPrint .print-meta{color:#536174;font-size:10pt;margin-bottom:8mm}#weeklyPrint .print-footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #cbd5e1;padding-top:4mm;margin-top:10mm;color:#64748b;font-size:8.5pt}#weeklyPrint .print-footer b{direction:ltr;color:#173c3b;letter-spacing:1px}#weeklyPrint .print-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#weeklyPrint .print-kpi{border:1px solid #cbd5e1;border-radius:8px;padding:10px}#weeklyPrint .print-kpi small{display:block;color:#64748b}#weeklyPrint .print-kpi b{font-size:17pt}#weeklyPrint table{width:100%;border-collapse:collapse;white-space:normal;table-layout:fixed;font-size:9.2pt}#weeklyPrint .day-block{break-inside:avoid;page-break-inside:avoid;margin:0 0 7mm}#weeklyPrint .day-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#eef2f7;padding:8px;border:1px solid #cbd5e1;border-bottom:0}#weeklyPrint .detail-table{font-size:8pt;table-layout:fixed}#weeklyPrint .detail-table th:nth-child(1){width:5%}#weeklyPrint .detail-table th:nth-child(2){width:9%}#weeklyPrint .detail-table th:nth-child(3){width:22%}#weeklyPrint .detail-table th:nth-child(4){width:9%}#weeklyPrint .detail-table th:nth-child(5),#weeklyPrint .detail-table th:nth-child(6),#weeklyPrint .detail-table th:nth-child(7){width:7%}#weeklyPrint .detail-table th:nth-child(8){width:37%}#weeklyPrint .detail-table td{overflow-wrap:anywhere;white-space:normal}#weeklyPrint .detail-table th,#weeklyPrint .detail-table td{padding:5px 6px}#weeklyPrint .print-kpis{grid-template-columns:repeat(4,1fr)}#weeklyPrint .print-note{break-inside:avoid}#weeklyPrint th,#weeklyPrint td{border:1px solid #cbd5e1;padding:8px;color:#172033}#weeklyPrint .print-note{padding:10px;background:#f1f5f9;border-radius:8px;margin-top:8mm}}
+
+/* Rasa 4.0 · ay design system */
+:root{--mint:#83f0d2;--blue:#a8baff;--bg:#090f1c;--panel:#111d30;--line:#293e59;--text:#eff5ff;--muted:#9aabc0;--shadow:0 16px 42px #0003}
+body{background:radial-gradient(ellipse at 82% -12%,#315d7160,transparent 36%),radial-gradient(ellipse at 3% 30%,#443b7a24,transparent 32%),#090f1c}
+.app{max-width:1240px;padding-top:24px}
+.top{border-bottom-color:#ffffff18;padding-bottom:20px}.logo{background:linear-gradient(145deg,#203f50,#111c30);border-color:#83f0d277;box-shadow:0 9px 28px #83f0d222,inset 0 1px #ffffff20}
+.nav{padding:6px;background:#0d1929dd;border-color:#263c57;border-radius:16px}.nav button{padding:9px 17px}.nav button.active{background:linear-gradient(135deg,#83f0d21d,#a8baff13);border-color:#83f0d244;color:#f5fffc}
+.card{border-radius:21px;background:linear-gradient(145deg,#192a41 0%,#101b2c 78%);border-color:#2d435f;box-shadow:0 14px 36px #0002;animation:cardEnter .38s both}
+.card:hover{transform:translateY(-1px);border-color:#4b6a87;box-shadow:0 18px 42px #0003}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:188px;margin:18px 0 15px;padding:24px 28px;border:1px solid #6bd8c53a;border-radius:24px;background:linear-gradient(112deg,#152b40 0%,#172b42 47%,#20274b 100%);box-shadow:0 20px 55px #0003}
+.hero-copy{position:relative;z-index:2}.hero-eyebrow{display:inline-block;color:var(--mint);font-size:9px;letter-spacing:1.6px;direction:ltr}.hero-copy h2{font-size:clamp(20px,3vw,29px);margin:8px 0 5px;letter-spacing:-.6px}.hero-copy h2 em{font-style:normal;color:var(--mint)}.hero-copy p{margin:0;color:#b5c5d7;font-size:12px}.hero-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.hero-chips span,.trend-tag{border:1px solid #ffffff20;border-radius:30px;padding:4px 9px;color:#c5d5e7;font-size:9px;direction:ltr}.hero-progress{position:relative;z-index:2;display:grid;justify-items:center;gap:7px;min-width:118px;color:#c0d0e0;font-size:10px}.hero-ring{--progress:0%;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint) var(--progress),#ffffff16 0);box-shadow:0 0 30px #83f0d21c;position:relative}.hero-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#172a40;border:1px solid #ffffff14}.hero-ring>div{position:relative;display:grid;text-align:center}.hero-ring b{font-size:21px;line-height:1.2;color:#fff;direction:ltr}.hero-ring small{font-size:8px;color:#a8bdce}.hero-orb{position:absolute;z-index:0;border-radius:50%;filter:blur(1px);pointer-events:none}.orb-one{width:230px;height:230px;left:25%;top:-150px;background:#83f0d20d;border:1px solid #83f0d212}.orb-two{width:150px;height:150px;left:38%;bottom:-120px;background:#a8baff14}
+.timer{border-color:#42617a;background:radial-gradient(ellipse at 50% 0,#83f0d21d,transparent 55%),linear-gradient(145deg,#1b3048,#101c2e)}
+.stat{background:linear-gradient(145deg,#102034,#0c1726);border-color:#ffffff12}.stat b{letter-spacing:-.3px}.progress{height:8px;background:#ffffff13}.progress i{background:linear-gradient(90deg,#83f0d2,#91b9ff)}
+.smart-card{margin-top:15px!important;border-color:#3a526e}.smart-item{background:#0d1b2c;border-color:#ffffff14}.insight-box{border-color:#83f0d233;background:linear-gradient(105deg,#83f0d214,#a8baff0d)}
+.home-chart{height:125px}.home-chart-foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-size:10px}.home-chart-foot span:last-child{color:var(--mint)}.home-trend{background:linear-gradient(135deg,#16283e,#101b2c)}
+.heatmap-layout{display:grid;grid-template-columns:19px minmax(0,1fr);gap:8px;align-items:stretch;direction:ltr}.heatmap-labels{display:grid;grid-template-rows:repeat(7,clamp(14px,2.1vw,22px));gap:4px;margin:0}.heatmap-labels span{display:grid;place-items:center;font-size:9px}.heatmap{display:grid;grid-template-columns:repeat(12,clamp(14px,2.1vw,22px));grid-template-rows:repeat(7,clamp(14px,2.1vw,22px));grid-auto-flow:column;grid-auto-columns:clamp(14px,2.1vw,22px);gap:4px;direction:ltr;align-items:stretch;justify-content:start}.heat-cell{width:100%;height:100%;aspect-ratio:1;border-radius:4px;max-width:22px;justify-self:center;transition:filter .15s,transform .15s,border-color .15s}.heat-cell:hover{transform:scale(1.13);filter:brightness(1.2)}.heat-empty{aspect-ratio:1;max-width:22px;justify-self:center;width:100%;height:100%}.heat0{background:#17263a}.heat1{background:#24564e}.heat2{background:#287b6a}.heat3{background:#42b18e}.heat4{background:#91f0d2}.heat-total{font-size:10px;color:var(--mint);white-space:nowrap}.heat-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.heat-bottom .note{max-width:650px}.heat-legend{white-space:nowrap}
+.range-select{width:auto;min-width:115px;background:#0b1727;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11px}
+.subject-insight{padding:12px 14px;margin:2px 0 14px;border:1px solid #83f0d22b;background:#83f0d20c;border-radius:13px;color:#c7d9e8;font-size:11px;line-height:1.9}.subject-analytics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subject-card{min-width:0;padding:13px;border:1px solid #ffffff13;border-radius:14px;background:linear-gradient(145deg,#102034,#0d1828)}.subject-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.subject-card-head b{font-size:12px}.subject-card-head small{font-size:9px;color:var(--muted)}.subject-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.subject-kpis span{padding:7px 5px;text-align:center;border-radius:9px;background:#ffffff08;color:var(--muted);font-size:9px}.subject-kpis b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}.subject-trend{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}.trend-up{color:var(--mint)!important}.trend-down{color:#ff9eae!important}.subject-meter{height:5px;border-radius:8px;background:#ffffff13;overflow:hidden;margin-top:8px}.subject-meter i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--mint),var(--blue))}
+.daily-card{transition:transform .18s,border-color .18s}.daily-card:hover{transform:translateY(-2px);border-color:#52718d}.daily-open{font-size:11px}
+.btn{background:linear-gradient(135deg,#8af0d2,#5bc6ad);box-shadow:0 7px 18px #59c9ad20}.btn.secondary{background:#2b4059}.btn.danger{background:#583342}
+.app-footer{margin-top:30px;padding-top:16px}
+@keyframes cardEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:820px){.app{padding:13px 12px 98px}.home-hero{padding:19px;min-height:160px}.hero-progress{min-width:92px}.hero-ring{width:82px;height:82px}.hero-ring b{font-size:18px}.heatmap-layout{grid-template-columns:15px minmax(0,1fr);gap:5px}.heatmap,.heatmap-labels{gap:3px}.heat-cell,.heat-empty{max-width:100%;border-radius:3px}}
+@media(max-width:560px){.home-hero{align-items:flex-start;padding:17px 15px;gap:8px}.hero-copy h2{font-size:19px}.hero-copy p{max-width:235px;font-size:10px}.hero-eyebrow{font-size:7px}.hero-chips{margin-top:12px;gap:4px}.hero-chips span{font-size:7px;padding:3px 6px}.hero-progress{min-width:76px;margin-top:12px}.hero-ring{width:72px;height:72px}.hero-ring:before{inset:5px}.hero-ring b{font-size:16px}.hero-ring small{font-size:7px}.subject-analytics{grid-template-columns:1fr}.subject-kpis{gap:4px}.subject-kpis span{font-size:8px}.subject-kpis b{font-size:12px}.heat-bottom{display:block}.heat-legend{margin-top:5px}.home-chart{height:112px}.home-chart-foot{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.card,.daily-card,.heat-cell{animation:none!important;transition:none!important}}
+@media print{#weeklyPrint{font-family:Tahoma,Arial,sans-serif!important}#weeklyPrint .print-brandline{border-color:#8fa4b5}#weeklyPrint .print-brandmark span{font:italic 800 24pt Georgia,serif;color:#173c3b}#weeklyPrint .detail-table tr{break-inside:avoid;page-break-inside:avoid}#weeklyPrint .day-block{break-inside:auto;page-break-inside:auto}#weeklyPrint .day-heading{break-after:avoid;page-break-after:avoid}#weeklyPrint .print-section-title{color:#173c3b;border-right:3px solid #36a88a;padding-right:8px}#weeklyPrint .print-summary{background:#edf7f4;border:1px solid #b7d9cf;border-radius:8px;padding:10px;margin:6mm 0}#weeklyPrint .print-table-total{font-weight:bold;background:#edf2f7}}
+
+#weeklyPrint{display:none}
+
+@media print{
+ @page{size:A4;margin:13mm 12mm 15mm; @bottom-left{content:"RASA by ay  ·  گزارش عملکرد";font:8pt Tahoma;color:#78908d} @bottom-right{content:"© ay";font:8pt Georgia;color:#78908d}}
+ body{background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ #weeklyPrint{padding:2mm 1mm!important;color:#172b35!important}
+ #weeklyPrint .print-brandline{border-bottom:1px solid #d5e5e1;padding:0 0 4mm;margin-bottom:7mm}
+ #weeklyPrint .print-brandmark{font-size:27pt;color:#123d3a}
+ #weeklyPrint .print-brandmark span{width:15mm;height:15mm;border-radius:5mm;background:linear-gradient(145deg,#e1f7ee,#c8eee2);border:1px solid #9ed5c4;box-shadow:0 2mm 5mm #123d3a12}
+ #weeklyPrint .print-brandcopy{font-size:8.5pt;line-height:1.9}
+ #weeklyPrint .print-brandcopy i{display:block;color:#299579;font-style:normal;font-size:7.5pt}
+ #weeklyPrint .report-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7mm 8mm;background:linear-gradient(120deg,#102f36,#1d514d)!important;color:white;border-radius:5mm;margin-bottom:3mm;min-height:34mm}
+ #weeklyPrint .report-eyebrow{font:700 7pt Arial,sans-serif;letter-spacing:2px;color:#8ce0c5;margin-bottom:2mm;direction:ltr;text-align:right}
+ #weeklyPrint .report-hero h1{font-size:23pt;color:#fff;margin:0 0 2mm;letter-spacing:-.4px}
+ #weeklyPrint .report-hero .print-meta{color:#d2e8e2;font-size:9pt;margin:0}
+ #weeklyPrint .report-stamp{width:22mm;height:22mm;border:1px solid #8ce0c588;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#a8f0d7;transform:rotate(-8deg)}
+ #weeklyPrint .report-stamp b{font:italic 800 20pt Georgia;letter-spacing:-2px}
+ #weeklyPrint .report-stamp small{font:700 5.5pt Arial;letter-spacing:2px}
+ #weeklyPrint .report-generated{text-align:left;color:#82939a;font-size:7.5pt;margin:0 1mm 5mm}
+ #weeklyPrint .print-kpis{gap:3mm;margin:0 0 5mm}
+ #weeklyPrint .print-kpi{position:relative;overflow:hidden;border:1px solid #dce9e5!important;border-radius:3mm!important;padding:4mm 3mm!important;background:#f7fbf9!important;min-height:21mm}
+ #weeklyPrint .print-kpi small{font-size:8pt;color:#6b8580;margin-bottom:2mm}
+ #weeklyPrint .print-kpi b{font-size:17pt;color:#153f3a;position:relative;z-index:1}
+ #weeklyPrint .print-kpi .kpi-mark{position:absolute;left:3mm;bottom:1mm;font-size:22pt;color:#d4ebe3}
+ #weeklyPrint .print-summary{background:#edf7f3!important;border:1px solid #cce5db!important;border-radius:3mm!important;padding:4mm 5mm!important;margin:0 0 7mm!important;color:#315b52}
+ #weeklyPrint .print-summary b{display:block;color:#174b40;font-size:10pt;margin-bottom:1mm}
+ #weeklyPrint .print-summary p{margin:0;font-size:9pt;line-height:1.9}
+ #weeklyPrint .print-section-title{display:flex;align-items:baseline;gap:8px;color:#16483f!important;border-right:3px solid #36a88a;padding-right:3mm;margin:7mm 0 3mm!important;font-size:13pt!important}
+ #weeklyPrint .print-section-title small{font:700 6.5pt Arial,sans-serif;color:#9aaba7;letter-spacing:1.2px;direction:ltr}
+ #weeklyPrint .day-block{margin:0 0 5mm!important;border:1px solid #dce8e4;border-radius:3mm;overflow:hidden}
+ #weeklyPrint .day-heading{background:#eaf5f1!important;border:0!important;border-bottom:1px solid #d5e7df!important;padding:3mm 4mm!important;color:#17463e}
+ #weeklyPrint .day-heading b{font-size:9.5pt}
+ #weeklyPrint .day-heading span{font-size:7.3pt;color:#54736a}
+ #weeklyPrint .detail-table,#weeklyPrint .subject-summary-table{font-size:7.4pt!important;border:0!important}
+ #weeklyPrint .detail-table th,#weeklyPrint .subject-summary-table th{background:#f3f7f6!important;color:#42645b!important;font-size:7pt;font-weight:700}
+ #weeklyPrint .detail-table td,#weeklyPrint .subject-summary-table td{background:#fff!important;color:#253b3a!important}
+ #weeklyPrint .detail-table tr:nth-child(even) td,#weeklyPrint .subject-summary-table tr:nth-child(even) td{background:#f8fbfa!important}
+ #weeklyPrint .detail-table th,#weeklyPrint .detail-table td{padding:2.2mm 1.7mm!important}
+ #weeklyPrint .subject-summary-table{border-radius:3mm;overflow:hidden}
+ #weeklyPrint .print-footer{border-top:1px solid #d5e5e1;padding-top:4mm;margin-top:8mm;color:#718783}
+ #weeklyPrint .print-footer b{color:#1b6454}
+}
+
+/* Rasa 4.2 · Intelligence + subject visual system */
+.rasa-ai-card{overflow:hidden;border-color:#547b8066;background:radial-gradient(ellipse at 92% 0,#83f0d21a,transparent 42%),linear-gradient(145deg,#182b40,#101b2c)}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:14px}.ai-eyebrow{font-size:9px;letter-spacing:1.6px;color:var(--mint);direction:ltr;display:block}.ai-head h2{font-size:20px;margin:3px 0}.ai-head p{margin:0}.ai-orb{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:25px;color:#b8ffe9;background:linear-gradient(145deg,#1d514c,#1a2c46);border:1px solid #83f0d266;box-shadow:0 0 28px #83f0d21c;position:relative}.ai-orb i{position:absolute;width:6px;height:6px;border-radius:50%;background:#c9fff0;top:8px;right:9px;box-shadow:0 0 12px #83f0d2}
+.ai-summary{margin:15px 0;padding:14px 16px;border:1px solid #83f0d233;border-radius:14px;background:linear-gradient(110deg,#83f0d20d,#a8baff0a);font-size:12px;line-height:2;color:#dce9f5}.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ai-finding{padding:12px;border:1px solid #ffffff13;border-radius:13px;background:#0d1929;min-width:0}.ai-finding small,.ai-finding span{display:block;color:var(--muted);font-size:10px}.ai-finding b{display:block;font-size:13px;margin:4px 0;color:#e8fff8}.ai-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.ai-footnote{font-size:9px;color:#8296ac;margin:11px 0 0;line-height:1.9}.subject-day-map{display:grid;gap:8px;overflow-x:auto}.subject-map-row{display:grid;grid-template-columns:100px repeat(7,minmax(24px,1fr));gap:5px;align-items:center;min-width:320px}.subject-map-name{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subject-map-cell{height:25px;border-radius:6px;background:#ffffff0b;border:1px solid #ffffff0b;display:grid;place-items:center;font-size:8px;color:#eafff8;transition:transform .18s,filter .18s}.subject-map-cell:not(.zero):hover{transform:translateY(-2px);filter:brightness(1.25)}.subject-map-head{font-size:9px;color:var(--muted);text-align:center}.subject-map-cell.zero{background:#ffffff06;color:#63758a}.subject-map-legend{display:flex;justify-content:flex-end;gap:7px;align-items:center;font-size:9px;color:var(--muted);margin-top:9px}.subject-map-legend i{width:13px;height:9px;border-radius:3px;display:inline-block}
+.subject-card{position:relative;overflow:hidden}.subject-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--subject-color,var(--mint));opacity:.9}.subject-meter i{background:linear-gradient(90deg,var(--subject-color,var(--mint)),#a8baff)}.subjectrow .track i{background:linear-gradient(90deg,var(--subject-color,var(--blue)),#83f0d2)}
+.smart-card,.home-hero,.rasa-ai-card{animation:cardEnter .42s both}.ai-finding{animation:cardEnter .35s both}.ai-finding:nth-child(2){animation-delay:.04s}.ai-finding:nth-child(3){animation-delay:.08s}
+@media(max-width:650px){.ai-grid{grid-template-columns:1fr}.ai-head h2{font-size:18px}.ai-orb{width:44px;height:44px}.subject-map-row{grid-template-columns:82px repeat(7,minmax(24px,1fr))}}
+
+
+.live-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.live-strip>div{padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:#102033}.live-strip small{display:block;color:var(--muted);font-size:10px}.live-strip b{display:block;font-size:17px;margin-top:3px;font-variant-numeric:tabular-nums}.dashboard-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;color:var(--muted);font-size:10px}.extra-widget{margin:0 0 12px}.hourly-chart{height:115px;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;padding:12px 3px 0;border-bottom:1px solid var(--line)}.hour-col{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0}.hour-col i{display:block;width:70%;min-height:2px;border-radius:5px 5px 1px 1px;background:linear-gradient(0deg,#398e83,#8ce6c8)}.hour-col small{height:12px;color:var(--muted);font-size:8px}.today-timeline{display:grid;gap:10px}.timeline-item{display:flex;gap:12px;align-items:flex-start}.timeline-item>i{width:9px;height:9px;border-radius:50%;background:var(--subject-color,var(--mint));box-shadow:0 0 0 4px color-mix(in srgb,var(--subject-color,var(--mint)) 18%,transparent);margin:7px 3px 0}.timeline-item div{display:grid;gap:3px}.timeline-item b{font-size:12px}.timeline-item span{font-size:10px;color:var(--muted)}.export-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.export-controls .field{min-width:150px;flex:1}.export-controls input{width:100%;background:#0b1727;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:40px}.extra-widget[hidden]{display:none!important}.empty{padding:18px 14px;border:1px dashed #83f0d244;border-radius:13px;background:linear-gradient(120deg,#83f0d20a,transparent);color:#9eb4c5;text-align:center;font-size:11px;line-height:2}.empty:before{content:"✦";display:block;color:var(--mint);font-size:20px;margin-bottom:4px}@media(max-width:650px){.live-strip{grid-template-columns:repeat(2,1fr)}.hourly-chart{gap:2px}.export-controls{align-items:stretch}.export-controls .field{min-width:calc(50% - 8px)}}
+
+
+/* Rasa 5.0 Intelligence Center */
+.intel-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 28px;margin-bottom:14px;border:1px solid #76e2c233;border-radius:22px;background:radial-gradient(circle at 82% 15%,#76e2c222,transparent 34%),linear-gradient(125deg,#172e40,#101a2b 68%);box-shadow:var(--shadow)}.intel-hero h2{font-size:clamp(23px,4vw,32px);margin:5px 0}.intel-hero h2 em{font-style:normal;color:var(--mint)}.intel-hero p{margin:0;color:#a8bacb;font-size:12px}.intel-eyebrow,.trend-tag{font-size:9px;letter-spacing:1.2px;color:var(--mint);direction:ltr}.intel-status{display:flex;align-items:center;gap:7px;margin-top:13px;font-size:10px;color:#a8c5bd}.intel-status i,.ai-online i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px #76e2c2;display:inline-block}.intel-symbol{width:88px;height:88px;flex:none;border-radius:27px;display:grid;place-items:center;font-size:36px;color:var(--mint);background:linear-gradient(145deg,#76e2c226,#9ab8ff12);border:1px solid #76e2c244;box-shadow:inset 0 0 28px #76e2c214}.intel-symbol small{font-size:9px;letter-spacing:2px}.intel-toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:14px}.intel-toolbar .field{min-width:170px}.intel-layout{display:grid;grid-template-columns:minmax(245px,.75fr) minmax(0,1.5fr);gap:14px;align-items:start}.intel-side{display:grid;gap:12px}.intel-side .card{padding:15px}.intel-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.intel-kpi{background:#0d1929;border:1px solid #ffffff10;border-radius:12px;padding:10px}.intel-kpi small{display:block;color:var(--muted);font-size:10px}.intel-kpi b{font-size:19px;display:block;margin-top:3px}.intel-issues,.intel-recs{display:grid;gap:8px}.intel-issue,.intel-rec{padding:10px;border-radius:11px;background:#0d1929;border:1px solid #ffffff10}.intel-issue b,.intel-rec b{font-size:11px;display:block}.intel-issue span,.intel-rec span{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.8}.intel-rec{border-right:2px solid var(--mint)}.intel-privacy,.intel-disclaimer{font-size:9px;color:#8195aa;line-height:1.9;margin:0;padding:0 4px}.intel-chat{padding:16px;min-height:610px;display:flex;flex-direction:column}.ai-online{font-size:9px;color:#9bdacb;display:flex;align-items:center;gap:6px;white-space:nowrap}.quick-prompts{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 12px}.quick-prompts button{background:#172a40;color:#b9d4df;border:1px solid #ffffff14;border-radius:20px;padding:6px 10px;font-size:10px}.quick-prompts button:hover{border-color:#76e2c277;color:var(--mint)}.intel-messages{flex:1;min-height:320px;max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:13px 3px}.chat-msg{display:flex;gap:9px;align-items:flex-start;max-width:96%}.chat-avatar{width:27px;height:27px;flex:none;border-radius:9px;background:#76e2c21b;color:var(--mint);display:grid;place-items:center}.chat-msg>div{background:#0d1929;border:1px solid #ffffff10;border-radius:4px 13px 13px 13px;padding:10px 12px;min-width:0}.chat-msg.user{align-self:flex-start;flex-direction:row-reverse;margin-right:auto}.chat-msg.user>div{background:#173449;border-color:#76e2c226;border-radius:13px 4px 13px 13px}.chat-msg b{font-size:10px;color:var(--mint)}.chat-msg p{font-size:11px;line-height:2;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.intel-compose{display:flex;gap:9px;align-items:end;padding-top:12px;border-top:1px solid #ffffff12}.intel-compose textarea{flex:1;resize:vertical;min-height:48px;max-height:120px;background:#0b1727;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11px}.intel-disclaimer{margin-top:9px}.mobile-nav button[data-page="intelligence"]{color:var(--mint)}
+@media(max-width:800px){.intel-layout{grid-template-columns:1fr}.intel-side{grid-template-columns:1fr 1fr}.intel-privacy{grid-column:1/-1}.intel-chat{min-height:520px}}
+@media(max-width:560px){.intel-hero{padding:19px}.intel-symbol{width:62px;height:62px;border-radius:20px}.intel-side{grid-template-columns:1fr}.intel-toolbar .field{flex:1}.intel-toolbar .btn{flex:1}.intel-chat{padding:12px}.intel-compose{align-items:stretch;flex-direction:column}.intel-compose .btn{align-self:flex-end}.mobile-nav button{min-width:0;flex:1;padding:8px 2px;font-size:10px}.mobile-nav button span{font-size:9px}}
+
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo" aria-label="لوگوی ay">ay</div><div><h1>رَسا</h1><p>سامانه مدیریت و تحلیل مطالعه</p><div class="byline">A PRODUCT BY ay</div></div></div><div class="topmeta"><div class="pill datepill"><small id="todayLabel">امروز</small><b id="todayDate">—</b></div><div class="pill"><small>ساعت</small><b id="clock">--:--:--</b></div></div></header>
+<nav class="nav" id="desktopNav"><button class="active" data-page="home">خانه</button><button data-page="calendar">تقویم مطالعه</button><button data-page="reports">آمار و گزارش</button><button data-page="intelligence">هوش مصنوعی</button><button data-page="history">سوابق</button><button data-page="settings">تنظیمات و داده‌ها</button></nav>
+<section class="page active" id="home">
+<div class="home-hero">
+ <div class="hero-copy"><span class="hero-eyebrow">AY STUDY SYSTEM · PERSONAL ANALYTICS</span><h2>مسیر پیشرفتت را <em>دقیق‌تر</em> ببین.</h2><p id="heroSubline">هر جلسه ثبت‌شده، بخشی از تصویر واقعی پیشرفت توست.</p><div class="hero-chips"><span>RASA 5.0</span><span>PRODUCT BY ay</span><span id="heroTodayMeta">امروز</span></div></div>
+ <div class="hero-progress"><div class="hero-ring" id="heroRing"><div><b id="heroGoalPct">۰٪</b><small>از هدف امروز</small></div></div><span>پیشرفت روزانه</span></div>
+ <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+</div>
+
+<div class="dashboard-tools"><span>نمایش ابزارهای تکمیلی</span><button class="btn secondary small" id="toggleHourly">نمایش/مخفی‌سازی نمودار ساعتی</button><button class="btn secondary small" id="toggleTimeline">نمایش/مخفی‌سازی تایم‌لاین</button></div>
+<article class="card extra-widget" id="hourlyCard"><div class="sectionhead"><div><h2>ریتم ساعتی مطالعه</h2><span class="muted">توزیع زمان ثبت‌شده در ساعت‌های شبانه‌روز</span></div><span class="trend-tag">24H PATTERN</span></div><div id="hourlyChart" class="hourly-chart"></div><p class="note" id="hourlyInsight">با ثبت زمان شروع جلسات، الگوی ساعتی اینجا نمایش داده می‌شود.</p></article>
+<article class="card extra-widget" id="timelineCard"><div class="sectionhead"><div><h2>تایم‌لاین امروز</h2><span class="muted">ترتیب جلسات ثبت‌شده امروز</span></div><span class="trend-tag">TODAY FLOW</span></div><div id="todayTimeline" class="today-timeline"><div class="empty">هنوز فعالیتی برای امروز ثبت نشده است.</div></div></article>
+<div class="grid">
+<article class="card timer"><div class="sectionhead"><span class="status"><i class="dot" id="dot"></i><span id="status">آماده شروع</span></span><span class="muted">جلسه مطالعه</span></div><div class="digits" id="timer">00:00:00</div><div class="timerlabel">زمان مفید این جلسه</div>
+<div class="form"><div class="field"><label for="subject">درس</label><select id="subject"><option>ریاضی</option><option>فیزیک</option><option>شیمی</option><option>زیست‌شناسی</option><option>ادبیات فارسی</option><option>عربی</option><option>دین و زندگی</option><option>زبان انگلیسی</option><option>زمین‌شناسی</option><option>عمومی / سایر</option></select></div><div class="field"><label for="topic">مبحث</label><input id="topic" maxlength="100" placeholder="مثلاً حرکت‌شناسی"></div><div class="field" style="grid-column:1/-1"><label for="note">یادداشت جلسه (اختیاری)</label><input id="note" maxlength="240" placeholder="نکته یا وضعیت مطالعه..."></div></div>
+<div class="actions"><button class="btn" id="start">شروع مطالعه</button><button class="btn secondary" id="pause" disabled>توقف موقت</button><button class="btn danger" id="finish" disabled>پایان و ثبت</button></div><p class="note" id="timerHint">با شروع جلسه، اطلاعات آن ذخیره می‌شود؛ حتی اگر صفحه را ببندی.</p></article>
+<article class="card"><div class="sectionhead"><h2>خلاصه امروز</h2><span class="muted" id="goalText">هدف روزانه</span></div><div class="stats"><div class="stat"><small>زمان مطالعه</small><b id="todayTime">۰:۰۰</b><em>ساعت : دقیقه</em></div><div class="stat"><small>جلسات ثبت‌شده</small><b id="sessionCount">۰</b></div><div class="stat"><small>تست‌های امروز</small><b id="testCount">۰</b></div><div class="stat"><small>درصد پاسخ صحیح</small><b id="accuracy">—</b></div></div><div class="progress"><i id="goalBar"></i></div><p class="note" id="goalHint">۰٪ از هدف امروز</p></article>
+</div>
+
+
+</section>
+<section class="page" id="calendar"><article class="card"><div class="sectionhead"><h2>تقویم مطالعه</h2><span class="muted">روزهای دارای مطالعه با نقطه مشخص‌اند</span></div><div class="monthhead"><button id="fullPrev" aria-label="ماه قبل">‹</button><b id="fullTitle">—</b><button id="fullNext" aria-label="ماه بعد">›</button></div><div class="weekdays"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div><div class="days" id="fullDays"></div><div class="daydetail" id="dayDetails"></div><div class="heat-wrap"><div class="sectionhead"><div><h2>نقشه حرارتی استمرار مطالعه</h2><span class="muted">۱۲ هفته اخیر · هر ستون یک هفته</span></div><span class="heat-total" id="heatTotal">—</span></div><div class="heatmap-layout"><div class="heatmap-labels" aria-hidden="true"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div><div id="heatmap" class="heatmap" aria-label="تقویم حرارتی مطالعه"></div></div><div class="heat-bottom"><p class="note">شدت رنگ بر اساس میزان تحقق هدف روزانه است؛ روزهای آینده خالی می‌مانند. برای جزئیات هر روز انتخابش کن.</p><div class="heat-legend"><span>کم</span><i class="heat0"></i><i class="heat1"></i><i class="heat2"></i><i class="heat3"></i><i class="heat4"></i><span>زیاد</span></div></div></div></article></section>
+<section class="page" id="reports"><div class="two" style="margin-top:0"><article class="card"><h2>شاخص‌های کلی</h2><div class="stats"><div class="stat"><small>میانگین مطالعه در روز فعال</small><b id="average">۰</b></div><div class="stat"><small>بهترین روز</small><b id="best">—</b></div><div class="stat"><small>مجموع تست‌ها</small><b id="allTests">۰</b></div><div class="stat"><small>درصد پاسخ صحیح</small><b id="allAccuracy">—</b></div></div></article><article class="card"><h2>هفت روز اخیر</h2><div class="chart" id="reportChart"></div><p class="note" id="reportSummary"></p></article></div>
+<article class="card subject-analysis-card" style="margin-top:15px"><div class="sectionhead"><div><h2>تحلیل اختصاصی درس‌ها</h2><span class="muted">زمان، تست، دقت و تغییر عملکرد هر درس</span></div><select id="subjectRange" aria-label="بازه تحلیل درس" class="range-select"><option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option><option value="all">تمام سوابق</option></select></div><div class="subject-insight" id="subjectInsight">با ثبت فعالیت، تحلیل هر درس نمایش داده می‌شود.</div><div id="subjectAnalytics" class="subject-analytics"></div></article>
+<article class="card" style="margin-top:15px"><div class="sectionhead"><div><h2>روزنگار عملکرد</h2><span class="muted">خلاصه کامل مطالعه، تست و دقت هر روز</span></div><select id="dailyRange" style="width:auto;background:#0b1727;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px"><option value="7">۷ روز اخیر</option><option value="14" selected>۱۴ روز اخیر</option><option value="30">۳۰ روز اخیر</option></select></div>
+<div id="dailyRows" class="daily-grid"></div></article>
+<article class="card weekly-export-card" style="margin-top:15px"><div class="sectionhead"><div><h2>گزارش عملکرد و خروجی</h2><span class="muted">بازه دلخواه را انتخاب کن؛ گزارش شامل ریز فعالیت روزانه و تحلیل درس‌هاست.</span></div></div><div class="export-controls"><div class="field"><label for="reportFrom">از تاریخ</label><input id="reportFrom" type="date"></div><div class="field"><label for="reportTo">تا تاریخ</label><input id="reportTo" type="date"></div><button class="btn" id="printWeekly">دریافت PDF</button><button class="btn secondary" id="exportPoster">خروجی تصویری آمار</button></div><div id="weeklyPreview" class="weekly-preview"></div></article>
+
+
+<div id="weeklyPrint" aria-hidden="true"></div></section>
+<section class="page" id="intelligence">
+ <div class="intel-hero"><div><span class="intel-eyebrow">AY · PERSONAL STUDY INTELLIGENCE</span><h2>Rasa <em>Intelligence</em></h2><p>مرکز تحلیل و گفت‌وگو با هوش مصنوعی Gemini؛ پاسخ‌ها با توجه به سوابق ثبت‌شده در رَسا تولید می‌شوند.</p><div class="intel-status"><i></i> اتصال هوش مصنوعی <span>·</span><span id="intelDataStatus">آماده ارسال پرسش</span></div></div><div class="intel-symbol">✦<small>AI</small></div></div>
+ <div class="intel-toolbar"><div class="field"><label for="intelRange">بازه تحلیل</label><select id="intelRange"><option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option><option value="all">تمام سوابق</option></select></div><button class="btn" id="intelAnalyze">تحلیل عملکرد من</button><button class="btn secondary" id="intelClear">پاک‌کردن گفت‌وگو</button></div>
+ <div class="intel-layout"><aside class="intel-side"><article class="card"><div class="sectionhead"><h2>نمای کلی بازه</h2><span class="trend-tag">DATA SNAPSHOT</span></div><div class="intel-kpis" id="intelKpis"></div></article><article class="card"><h2>مسائل قابل توجه</h2><div id="intelIssues" class="intel-issues"><p class="empty">برای شناسایی الگوها، تحلیل را اجرا کن.</p></div></article><article class="card"><h2>پیشنهادهای اولویت‌دار</h2><div id="intelRecommendations" class="intel-recs"><p class="empty">پیشنهادها پس از تحلیل نمایش داده می‌شوند.</p></div></article><p class="intel-privacy">حریم خصوصی: سوابق انتخابی برای تحلیل به سرویس Gemini ارسال می‌شوند. از ثبت اطلاعات حساس خودداری کن.</p></aside>
+ <article class="card intel-chat"><div class="sectionhead"><div><h2>گفت‌وگو با دستیار رَسا</h2><span class="muted">از آمار و سوابق خودت سؤال بپرس.</span></div><span class="ai-online"><i></i> GEMINI AI</span></div><div class="quick-prompts"><button data-prompt="عملکرد این بازه‌ام را خلاصه کن">خلاصه عملکرد</button><button data-prompt="کدام درس بیشترین زمان مطالعه را داشته؟">درس پرتوجه</button><button data-prompt="روند تست‌زنی و دقتم چطور بوده؟">کیفیت تست‌زنی</button><button data-prompt="چه مشکلاتی در عملکردم دیده می‌شود؟">نقاط قابل بهبود</button><button data-prompt="بهترین روزم کدام بوده؟">بهترین روز</button><button data-prompt="عملکردم را با بازه قبلی مقایسه کن">مقایسه بازه‌ها</button><button data-prompt="در چه ساعت‌هایی بیشتر مطالعه کرده‌ام؟">ساعات مطالعه</button><button data-prompt="برای هر درس آمار جداگانه بده">تحلیل درس‌ها</button><button data-prompt="ریز فعالیت روزانه را نشان بده">ریز روزانه</button><button data-prompt="مباحثی که بیشتر مطالعه کرده‌ام کدام‌اند؟">تحلیل مباحث</button></div><div id="intelMessages" class="intel-messages" aria-live="polite"><div class="chat-msg assistant"><span class="chat-avatar">✦</span><div><b>دستیار رَسا</b><p>سلام. من سوابق ثبت‌شده در رَسا را بررسی می‌کنم و بر اساس آن‌ها درباره روند مطالعه، عملکرد درس‌ها و نتایج تست‌ها تحلیل ارائه می‌دهم. هرجا داده کافی نباشد، محدودیت تحلیل را شفاف توضیح می‌دهم و عدد یا علت حدسی ارائه نمی‌کنم.</p></div></div></div><form id="intelForm" class="intel-compose"><textarea id="intelQuestion" rows="2" maxlength="600" placeholder="مثلاً عملکرد فیزیکم را با بازه قبل مقایسه کن..." aria-label="سؤال از دستیار"></textarea><button class="btn" type="submit">ارسال سؤال ↑</button></form><p class="intel-disclaimer">دستیار هوشمند رَسا با Gemini · برای پاسخ‌گویی، پرسش و خلاصه‌ای از سوابق بازه انتخابی به سرویس هوش مصنوعی ارسال می‌شود. کلید API فقط روی سرور نگهداری می‌شود؛ اطلاعات حساس شخصی وارد نکن.</p></article></div>
+ </section>
+ <section class="page" id="history"><article class="card"><div class="sectionhead"><div><h2>سوابق جلسات</h2><span class="muted" id="historyCount">۰ جلسه</span></div><button class="btn" id="manualAdd">＋ ثبت دستی مطالعه</button></div><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>شروع</th><th>درس و مبحث</th><th>مدت</th><th>تست</th><th>صحیح</th><th>یادداشت</th><th>مدیریت</th></tr></thead><tbody id="historyRows"></tbody></table></div><p class="note">برای اصلاح اطلاعات یا حذف یک جلسه از دکمه‌های مدیریت استفاده کن.</p></article></section>
+<section class="page" id="settings"><div class="two" style="margin-top:0"><article class="card"><h2>هدف روزانه</h2><div class="field" style="margin:12px 0"><label for="goalInput">هدف مطالعه (دقیقه)</label><input id="goalInput" type="number" min="1" max="1440" inputmode="numeric"></div><button class="btn" id="saveGoal">ذخیره هدف</button><p class="note">برای نمونه ۳۶۰ دقیقه برابر با ۶ ساعت مطالعه مفید است.</p></article><article class="card"><h2>پشتیبان‌گیری و مدیریت داده</h2><p class="note">اطلاعات فقط در همین مرورگر و دستگاه ذخیره می‌شود. برای انتقال یا نگهداری امن، هر چند وقت یک‌بار پشتیبان بگیر.</p><div class="toolbar" style="margin-top:14px"><button class="btn secondary" id="backup">دریافت پشتیبان</button><button class="btn secondary" id="restore">بازیابی پشتیبان</button><button class="btn secondary" id="csv">خروجی CSV</button><button class="btn danger" id="clear">حذف همه سوابق</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div></article></div><article class="card" style="margin-top:15px"><h2>وضعیت ذخیره‌سازی</h2><p class="note" id="storageStatus">ذخیره‌سازی محلی فعال است.</p><p class="note">اگر داده‌های مرورگر پاک شوند یا از مرورگر دیگری استفاده کنی، اطلاعات این دستگاه در دسترس نخواهد بود. فایل پشتیبان راه انتقال اطلاعات است.</p></article></section>
+<footer class="app-footer"><span>رَسا ۵.۷ · Stable Intelligence Edition</span><span>محصول اختصاصی <b>ay</b> &nbsp;·&nbsp; © <span id="brandYear">2026</span></span></footer>
+</main>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home">⌂<span>خانه</span></button><button data-page="calendar">▦<span>تقویم</span></button><button data-page="reports">▥<span>آمار</span></button><button data-page="intelligence">✦<span>هوش مصنوعی</span></button><button data-page="history">☷<span>سوابق</span></button><button data-page="settings">⚙<span>تنظیمات</span></button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modalback" id="manualModal"><div class="modal"><h3>ثبت دستی جلسه مطالعه</h3><p class="note">برای زمانی که با تایمر دیگری مطالعه کرده‌ای یا زمان را جداگانه محاسبه کرده‌ای.</p>
+<div class="field"><label for="manualDate">تاریخ مطالعه</label><input id="manualDate" type="date"></div>
+<div class="field"><label for="manualTime">ساعت شروع (اختیاری)</label><input id="manualTime" type="time"></div>
+<div class="field"><label for="manualSubject">درس</label><select id="manualSubject"></select></div>
+<div class="field"><label for="manualTopic">مبحث</label><input id="manualTopic" maxlength="100" placeholder="مثلاً الکتریسیته ساکن"></div>
+<div class="form" style="margin:10px 0"><div class="field"><label for="manualHours">مدت ـ ساعت</label><input id="manualHours" type="number" min="0" max="168" value="1" inputmode="numeric"></div><div class="field"><label for="manualMinutes">مدت ـ دقیقه</label><input id="manualMinutes" type="number" min="0" max="59" value="0" inputmode="numeric"></div></div>
+<div class="field"><label for="manualNote">یادداشت (اختیاری)</label><input id="manualNote" maxlength="240" placeholder="توضیحات جلسه"></div>
+<div class="actions"><button class="btn" id="saveManual">ثبت جلسه</button><button class="btn secondary" id="cancelManual">انصراف</button></div></div></div>
+<div class="modalback" id="postTestsModal"><div class="modal"><span class="smart-badge">SESSION SAVED</span><h3 style="margin-top:10px">مطالعه ثبت شد؛ حالا نتیجه تست‌ها را اضافه کن</h3><p class="note">این مرحله اختیاری است. می‌توانی تعداد تست و پاسخ‌های صحیح را همین حالا وارد کنی یا بعداً از بخش سوابق ویرایش کنی.</p><div class="form" style="margin:12px 0"><div class="field"><label for="postTests">تعداد تست</label><input id="postTests" type="number" min="0" max="10000" value="0" inputmode="numeric"></div><div class="field"><label for="postCorrect">پاسخ صحیح</label><input id="postCorrect" type="number" min="0" max="10000" value="0" inputmode="numeric"></div></div><div class="actions"><button class="btn" id="savePostTests">ثبت نتیجه تست</button><button class="btn secondary" id="skipPostTests">فعلاً رد کن</button></div></div></div>
+<div class="modalback" id="editModal"><div class="modal"><h3>ویرایش جلسه</h3><div class="field"><label>درس</label><select id="editSubject"></select></div><div class="field"><label>مبحث</label><input id="editTopic" maxlength="100"></div><div class="field"><label>تعداد تست</label><input id="editTests" type="number" min="0" max="10000"></div><div class="field"><label>پاسخ صحیح</label><input id="editCorrect" type="number" min="0" max="10000"></div><div class="field"><label>یادداشت</label><input id="editNote" maxlength="240"></div><div class="actions"><button class="btn" id="saveEdit">ذخیره تغییرات</button><button class="btn secondary" id="cancelEdit">انصراف</button></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE='rasa_v3_data';
+const SUBJECTS=['ریاضی','فیزیک','شیمی','زیست‌شناسی','ادبیات فارسی','عربی','دین و زندگی','زبان انگلیسی','زمین‌شناسی','عمومی / سایر'];
+const SUBJECT_COLORS=['#9ab8ff','#83d7f0','#f0c77e','#83e0b2','#e8a9c5','#c6a9ff','#e7d28b','#80c9ff','#a9d69a','#9aabc0'];
+const subjectColor=name=>SUBJECT_COLORS[Math.max(0,SUBJECTS.indexOf(name))];
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const pad=n=>String(n).padStart(2,'0');
+const safeNum=(v,min=0,max=10000)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,Math.floor(n))):0};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dateKey(new Date());
+const jalali=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'});
+const jalParts=d=>Object.fromEntries(jalali.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+const jalDay=d=>Number(jalParts(d).day.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
+const jalMonthKey=d=>{const p=jalParts(d);return p.year+'-'+p.month};
+const fmtDate=d=>jalali.format(d);
+const fmtDuration=sec=>`${fa(Math.floor(sec/3600))}:${String(Math.floor(sec%3600/60)).padStart(2,'0').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])}`;
+const fmtClock=ms=>[Math.floor(ms/3600000),Math.floor(ms%3600000/60000),Math.floor(ms%60000/1000)].map(pad).join(':');
+let data={version:3,goal:360,sessions:[],timer:null};
+function normalizeSession(s){
+ if(!s||typeof s!=='object')return null;
+ const seconds=safeNum(s.seconds,1,604800),tests=safeNum(s.tests),correct=safeNum(s.correct);
+ if(!seconds||correct>tests)return null;
+ const started=typeof s.startedAt==='string'&&!Number.isNaN(Date.parse(s.startedAt))?new Date(s.startedAt).toISOString():new Date().toISOString();
+ const day=/^\d{4}-\d{2}-\d{2}$/.test(s.dayKey||'')?s.dayKey:dateKey(new Date(started));
+ return {id:String(s.id||makeId()),dayKey:day,startedAt:started,subject:SUBJECTS.includes(s.subject)?s.subject:'عمومی / سایر',topic:String(s.topic||'').slice(0,100),seconds,tests,correct,note:String(s.note||'').slice(0,240)};
+}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function persist(){
+ try{localStorage.setItem(STORE,JSON.stringify(data));$('storageStatus').textContent='اطلاعات با موفقیت در حافظه همین مرورگر ذخیره شد.';return true}
+ catch(e){$('storageStatus').textContent='ذخیره‌سازی انجام نشد؛ فضای مرورگر ممکن است کافی نباشد.';toast('خطا در ذخیره‌سازی اطلاعات');return false}
+}
+function load(){
+ try{const raw=localStorage.getItem(STORE);if(raw){const parsed=JSON.parse(raw);if(parsed&&parsed.version===3){data.goal=safeNum(parsed.goal,1,1440)||360;data.sessions=Array.isArray(parsed.sessions)?parsed.sessions.map(normalizeSession).filter(Boolean):[];data.timer=normalizeTimer(parsed.timer);}}}
+ catch(e){toast('داده‌های قبلی قابل خواندن نبودند؛ سامانه با داده خالی اجرا شد.');}
+}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
+let selectedDay=today(),calendarAnchor=new Date(),editingId=null;
+calendarAnchor.setDate(1);
+function normalizeTimer(raw){
+ if(!raw||typeof raw!=='object')return null;
+ const startedAt=typeof raw.startedAt==='string'&&!Number.isNaN(Date.parse(raw.startedAt))?new Date(raw.startedAt).toISOString():new Date().toISOString();
+ const rawElapsed=Number(raw.elapsedMs);const elapsedMs=Math.min(604800000,Math.max(0,Number.isFinite(rawElapsed)?rawElapsed:0));
+ let running=raw.running===true,startedAtMs=Number(raw.startedAtMs);
+ if(running&&(!Number.isFinite(startedAtMs)||startedAtMs<=0||startedAtMs>Date.now()+60000)){
+  const parsed=Date.parse(startedAt);startedAtMs=Number.isFinite(parsed)?Math.min(Date.now(),Math.max(Date.now()-604800000,parsed+elapsedMs)):Date.now();
+ }
+ return {subject:SUBJECTS.includes(raw.subject)?raw.subject:'عمومی / سایر',topic:String(raw.topic||'').slice(0,100),note:String(raw.note||'').slice(0,240),dayKey:/^\d{4}-\d{2}-\d{2}$/.test(raw.dayKey||'')?raw.dayKey:dateKey(new Date(startedAt)),startedAt,startedAtMs:running?startedAtMs:null,elapsedMs,running};
+}
+function currentElapsed(){if(!data.timer)return 0;const t=data.timer,base=Math.max(0,Number(t.elapsedMs)||0);if(!t.running)return base;const anchor=Number(t.startedAtMs);if(!Number.isFinite(anchor)||anchor<=0)return base;const delta=Math.max(0,Date.now()-anchor);return Math.min(604800000,base+delta)}
+function updateTimerUI(){
+ const t=data.timer,ms=currentElapsed();$('timer').textContent=fmtClock(ms);
+ const running=!!(t&&t.running),active=!!t;
+ $('status').textContent=running?'در حال مطالعه':active?'جلسه متوقف شده':'آماده شروع';
+ $('dot').classList.toggle('live',running);
+ $('start').disabled=running;$('start').textContent=active?'ادامه مطالعه':'شروع مطالعه';
+ $('pause').disabled=!running;$('finish').disabled=!active;
+ if(active){$('subject').value=t.subject;$('topic').value=t.topic;$('note').value=t.note;}
+ ['subject','topic','note'].forEach(id=>$(id).disabled=active);
+}
+function getMeta(){return {subject:$('subject').value,topic:$('topic').value.trim(),tests:0,correct:0,note:$('note').value.trim()}}
+function startTimer(){
+ if(data.timer?.running)return;
+ const now=Date.now();
+ if(!data.timer){const meta=getMeta();if(!meta)return;data.timer={...meta,dayKey:today(),startedAt:new Date(now).toISOString(),startedAtMs:now,elapsedMs:0,running:true};}
+ else{data.timer=normalizeTimer(data.timer);data.timer.startedAtMs=now;data.timer.running=true;}
+ persist();updateTimerUI();toast('زمان‌سنج شروع شد.');
+}
+function pauseTimer(){if(!data.timer?.running)return;data.timer.elapsedMs=currentElapsed();data.timer.running=false;data.timer.startedAtMs=null;persist();updateTimerUI();toast('جلسه متوقف شد.');}
+function finishTimer(){
+ if(!data.timer)return;
+ const ms=currentElapsed(),sec=Math.floor(ms/1000);
+ if(sec<1){toast('برای ثبت جلسه، حداقل یک ثانیه مطالعه لازم است.');return}
+ const t=data.timer;
+ const session=normalizeSession({id:makeId(),dayKey:t.dayKey,startedAt:t.startedAt,subject:t.subject,topic:t.topic,seconds:sec,tests:0,correct:0,note:t.note});
+ data.sessions.unshift(session);data.timer=null;persist();updateTimerUI();$('timer').textContent='00:00:00';
+ ['note','topic'].forEach(id=>$(id).value='');renderAll();openPostTests(session.id);toast('زمان مطالعه ثبت شد.');
+}
+function sessionsFor(day){return data.sessions.filter(s=>s.dayKey===day)}
+function sumSeconds(list){return list.reduce((a,s)=>a+s.seconds,0)}
+function renderStats(){
+ const list=sessionsFor(today()),seconds=sumSeconds(list),tests=list.reduce((a,s)=>a+s.tests,0),correct=list.reduce((a,s)=>a+s.correct,0),pct=Math.min(100,seconds/(data.goal*60)*100);
+ $('todayTime').textContent=fmtDuration(seconds);$('sessionCount').textContent=fa(list.length);$('testCount').textContent=fa(tests);$('accuracy').textContent=tests?fa(Math.round(correct/tests*100))+'٪':'—';$('goalText').textContent='هدف '+fa(Math.floor(data.goal/60))+' ساعت';$('goalBar').style.width=pct+'%';$('goalHint').textContent=fa(Math.round(pct))+'٪ از هدف امروز تکمیل شده است.';$('heroRing').style.setProperty('--progress',Math.min(100,pct)+'%');$('heroGoalPct').textContent=fa(Math.round(pct))+'٪';$('heroTodayMeta').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'});$('heroSubline').textContent=seconds?'تا این لحظه '+fmtDuration(seconds)+' مطالعه ثبت کرده‌ای؛ ادامه بده و کیفیت را هم بسنج.':'امروز را با یک جلسه متمرکز شروع کن؛ هر فعالیت ثبت‌شده به تحلیل دقیق‌تر کمک می‌کند.';
+}
+function lastSeven(){const out=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);out.push({date:d,seconds:sumSeconds(sessionsFor(dateKey(d)))})}return out}
+function drawChart(id,arr){const max=Math.max(1,...arr.map(x=>x.seconds));$(id).innerHTML=arr.map(x=>`<div class="barcol"><b>${fa(Math.round(x.seconds/60))}</b><i style="height:${Math.max(2,x.seconds/max*100)}%"></i><small>${x.date.toLocaleDateString('fa-IR',{weekday:'short'})}</small></div>`).join('')}
+function drawSubjects(id,list){const totals={};list.forEach(s=>totals[s.subject]=(totals[s.subject]||0)+s.seconds);const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...entries.map(x=>x[1]));$(id).innerHTML=entries.length?entries.map(([name,sec])=>`<div class="subjectrow"><span>${esc(name)}</span><div class="track"><i style="width:${sec/max*100}%"></i></div><b>${fa(Math.round(sec/60))} د</b></div>`).join(''):'<p class="empty">هنوز جلسه‌ای ثبت نشده است.</p>'}
+function buildMonth(anchor){
+ let cursor=new Date(anchor);cursor.setHours(12,0,0,0);while(jalDay(cursor)!==1)cursor.setDate(cursor.getDate()-1);
+ const first=new Date(cursor),offset=(first.getDay()+1)%7,month=jalMonthKey(anchor),days=[];
+ for(let i=0;i<42;i++){const d=new Date(cursor),same=jalMonthKey(d)===month;days.push({date:d,key:dateKey(d),day:jalDay(d),same});cursor.setDate(cursor.getDate()+1);if(i>27&&!same)break}
+ return {month:jalParts(anchor).month,year:jalParts(anchor).year,offset,days};
+}
+function drawCalendar(prefix){
+ const g=buildMonth(calendarAnchor);$(prefix+'Title').textContent=g.month+' '+g.year;
+ let html='';for(let i=0;i<g.offset;i++)html+='<span></span>';
+ g.days.forEach(x=>{const cls=['day',!x.same?'dim':'',x.key===today()?'today':'',x.key===selectedDay?'selected':'',sessionsFor(x.key).length?'has':''].filter(Boolean).join(' ');html+=`<button class="${cls}" data-day="${x.key}" ${!x.same?'disabled':''}>${fa(x.day)}</button>`});
+ $(prefix+'Days').innerHTML=html;
+ $(prefix+'Days').querySelectorAll('[data-day]').forEach(btn=>btn.addEventListener('click',()=>{selectedDay=btn.dataset.day;drawCalendar('full');drawDayDetails()}));
+}
+function drawDayDetails(){
+ const list=sessionsFor(selectedDay).slice().sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt)),sec=sumSeconds(list),tests=list.reduce((a,s)=>a+s.tests,0),correct=list.reduce((a,s)=>a+s.correct,0);
+ $('dayDetails').innerHTML=`<div class="sectionhead"><h2>${esc(fmtDate(new Date(selectedDay+'T12:00:00')))}</h2><span class="muted">${fa(list.length)} جلسه</span></div><div class="stats"><div class="stat"><small>زمان مطالعه</small><b>${fmtDuration(sec)}</b></div><div class="stat"><small>تعداد تست</small><b>${fa(tests)}</b></div><div class="stat"><small>درصد صحیح</small><b>${tests?fa(Math.round(correct/tests*100))+'٪':'—'}</b></div><div class="stat"><small>درس‌ها</small><b style="font-size:12px">${[...new Set(list.map(s=>s.subject))].map(esc).join('، ')||'—'}</b></div></div>`+(list.length?list.map(s=>{const st=new Date(s.startedAt);return `<div class="sessionline"><span>${st.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})} · ${esc(s.subject)}${s.topic?' · '+esc(s.topic):''}</span><span>${fmtDuration(s.seconds)} · ${fa(s.tests)} تست</span></div>`}).join(''):'<p class="empty">برای این روز جلسه‌ای ثبت نشده است.</p>');
+}
+function renderDailyRows(){
+ const count=safeNum($('dailyRange').value,1,30)||14,rows=[];
+ for(let i=count-1;i>=0;i--){
+  const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);
+  const key=dateKey(d),list=sessionsFor(key),tests=list.reduce((a,s)=>a+s.tests,0),correct=list.reduce((a,s)=>a+s.correct,0),seconds=sumSeconds(list),subjects=[...new Set(list.map(s=>s.subject))],pct=Math.min(100,seconds/(data.goal*60)*100);
+  rows.push(`<article class="daily-card"><div class="daily-top"><b>${esc(fmtDate(d))}</b><small>${key===today()?'امروز':fa(list.length)+' جلسه'}</small></div><div class="daily-time">${fmtDuration(seconds)}</div><div class="daily-progress"><i style="width:${pct}%"></i></div><div class="daily-metrics"><span><b>${fa(list.length)}</b>جلسه</span><span><b>${fa(tests)}</b>تست</span><span><b>${tests?fa(Math.round(correct/tests*100))+'٪':'—'}</b>دقت</span></div><div class="daily-subjects">${subjects.map(esc).join(' · ')||'بدون مطالعه ثبت‌شده'}</div><button class="daily-open" type="button" data-open-day="${key}">مشاهده جزئیات روز ←</button></article>`);
+ }
+ $('dailyRows').innerHTML=rows.join('');
+ $('dailyRows').querySelectorAll('[data-open-day]').forEach(btn=>btn.addEventListener('click',()=>{selectedDay=btn.dataset.openDay;calendarAnchor=new Date(selectedDay+'T12:00:00');calendarAnchor.setDate(1);showPage('calendar');drawCalendar('full');drawDayDetails()}));
+}
+function renderReports(){
+ const week=lastSeven(),total=week.reduce((a,x)=>a+x.seconds,0),active=week.filter(x=>x.seconds>0).length,byDay={};
+ data.sessions.forEach(s=>byDay[s.dayKey]=(byDay[s.dayKey]||0)+s.seconds);
+ const vals=Object.values(byDay),best=Math.max(0,...vals),tests=data.sessions.reduce((a,s)=>a+s.tests,0),correct=data.sessions.reduce((a,s)=>a+s.correct,0);
+ $('average').textContent=fa(vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length/60):0)+' د';$('best').textContent=best?fa(Math.round(best/60))+' د':'—';$('allTests').textContent=fa(tests);$('allAccuracy').textContent=tests?fa(Math.round(correct/tests*100))+'٪':'—';
+ drawChart('reportChart',week);$('reportSummary').textContent=`مجموع هفتگی: ${fa(Math.round(total/60))} دقیقه · ${fa(active)} روز فعال`;
+ renderDailyRows();
+}
+function getLastSevenSessions(){const keys=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);keys.push(dateKey(d))}return data.sessions.filter(s=>keys.includes(s.dayKey))}
+function getPeriodSessions(days,offset=0){
+ const end=new Date();end.setHours(12,0,0,0);end.setDate(end.getDate()-offset);
+ if(days===Infinity)return data.sessions.slice();
+ const start=new Date(end);start.setDate(start.getDate()-days+1);const from=dateKey(start),to=dateKey(end);
+ return data.sessions.filter(s=>s.dayKey>=from&&s.dayKey<=to);
+}
+function metricsFor(list){
+ const seconds=sumSeconds(list),tests=list.reduce((a,s)=>a+s.tests,0),correct=list.reduce((a,s)=>a+s.correct,0),days=new Set(list.map(s=>s.dayKey)).size,by={};
+ list.forEach(s=>{const x=by[s.subject]||(by[s.subject]={seconds:0,tests:0,correct:0,sessions:0});x.seconds+=s.seconds;x.tests+=s.tests;x.correct+=s.correct;x.sessions++;});
+ return {list,seconds,tests,correct,days,accuracy:tests?correct/tests:null,by};
+}
+function signedPercent(now,old){if(!old)return now?'+':'—';const v=Math.round((now-old)/old*100);return (v>0?'+':'')+fa(v)+'٪'}
+function renderSubjectAnalysis(){
+ const raw=$('subjectRange')?.value||'30',days=raw==='all'?Infinity:Number(raw),cur=metricsFor(getPeriodSessions(days)),prev=days===Infinity?metricsFor([]):metricsFor(getPeriodSessions(days,days));
+ const entries=Object.entries(cur.by).sort((a,b)=>b[1].seconds-a[1].seconds),max=Math.max(1,...entries.map(x=>x[1].seconds));
+ const minDate=days===Infinity?'تمام سوابق':fa(days)+' روز اخیر';
+ if(!entries.length){$('subjectAnalytics').innerHTML='<div class="empty" style="grid-column:1/-1">در این بازه هنوز فعالیتی ثبت نشده است.</div>';$('subjectInsight').textContent='با ثبت زمان مطالعه و نتایج تست‌ها، مقایسه اختصاصی هر درس در این قسمت نمایش داده می‌شود.';return;}
+ $('subjectAnalytics').innerHTML=entries.map(([name,m])=>{
+  const old=prev.by[name]||{seconds:0,tests:0,correct:0,sessions:0},acc=m.tests?Math.round(m.correct/m.tests*100):null,oldAcc=old.tests?Math.round(old.correct/old.tests*100):null;
+  const timeDelta=days===Infinity?'—':old.seconds?signedPercent(m.seconds,old.seconds):(m.seconds? 'تازه ثبت‌شده':'—');
+  const accuracyDelta=days===Infinity||oldAcc===null||acc===null?'داده مقایسه‌ای کافی نیست':(acc-oldAcc>0?'+':'')+fa(acc-oldAcc)+' واحد درصد';
+  const trendClass=old.seconds&&m.seconds<old.seconds?'trend-down':old.seconds&&m.seconds>old.seconds?'trend-up':'';
+  return `<article class="subject-card" style="--subject-color:${subjectColor(name)}"><div class="subject-card-head"><b>${esc(name)}</b><small>${fa(m.sessions)} جلسه</small></div><div class="subject-meter"><i style="width:${m.seconds/max*100}%"></i></div><div class="subject-kpis"><span><b>${fmtDuration(m.seconds)}</b>زمان مطالعه</span><span><b>${fa(m.tests)}</b>تعداد تست</span><span><b>${acc===null?'—':fa(acc)+'٪'}</b>دقت</span></div><div class="subject-trend"><span class="${trendClass}">تغییر زمان: ${timeDelta}</span><span>تغییر دقت: ${accuracyDelta}</span></div></article>`;
+ }).join('');
+ const top=entries[0],qualified=entries.filter(([,m])=>m.tests>=5).sort((a,b)=>a[1].correct/a[1].tests-b[1].correct/b[1].tests)[0];
+ const totalTests=cur.tests,acc=cur.accuracy===null?'هنوز تستی ثبت نشده': 'میانگین دقت همه درس‌ها '+fa(Math.round(cur.accuracy*100))+'٪';
+ let insight=`در ${minDate}، ${fa(entries.length)} درس فعال بوده‌اند. بیشترین زمان مطالعه برای ${top[0]} ثبت شده (${fmtDuration(top[1].seconds)}). ${acc}.`;
+ if(qualified)insight+=` کمترین دقتِ دارای حداقل ۵ تست مربوط به ${qualified[0]} است (${fa(Math.round(qualified[1].correct/qualified[1].tests*100))}٪)؛ این شاخص را همراه با حجم تست تفسیر کن.`;
+ $('subjectInsight').textContent=insight;
+}
+function reportRange(){
+ const from=$('reportFrom')?.value||'',to=$('reportTo')?.value||'';
+ if(from&&to&&from>to){toast('تاریخ شروع نباید بعد از تاریخ پایان باشد.');return null;}
+ const todayKey=today(),end=to||todayKey,start=from||dateKey(new Date(Date.now()-6*86400000));
+ return {start,end,list:data.sessions.filter(s=>s.dayKey>=start&&s.dayKey<=end)};
+}
+function renderWeeklyPrint(){
+ const range=reportRange();if(!range)return false;const {start,end,list}=range,m=metricsFor(list),top=Object.entries(m.by).sort((a,b)=>b[1].seconds-a[1].seconds)[0];
+ const daysCount=Math.max(1,Math.round((new Date(end+'T12:00:00')-new Date(start+'T12:00:00'))/86400000)+1);
+ const kpis=[['مجموع مطالعه',fmtDuration(m.seconds)],['تعداد تست',fa(m.tests)],['میانگین دقت',m.accuracy===null?'—':fa(Math.round(m.accuracy*100))+'٪'],['روزهای فعال',fa(m.days)+' از '+fa(daysCount)]];
+ $('weeklyPreview').innerHTML=kpis.map(([a,b])=>`<div class="weekly-kpi"><small>${a}</small><b>${b}</b></div>`).join('');
+ const dayBlocks=[];let d=new Date(start+'T12:00:00'),last=new Date(end+'T12:00:00');
+ for(;d<=last;d.setDate(d.getDate()+1)){const day=new Date(d),key=dateKey(day),arr=list.filter(x=>x.dayKey===key).slice().sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt));const sec=sumSeconds(arr),tests=arr.reduce((a,x)=>a+x.tests,0),correct=arr.reduce((a,x)=>a+x.correct,0);
+ const detailRows=arr.map((x,idx)=>{const st=new Date(x.startedAt);return `<tr><td>${fa(idx+1)}</td><td>${st.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${esc(x.subject)}</b><br>${esc(x.topic||'—')}</td><td>${fmtDuration(x.seconds)}</td><td>${fa(x.tests)}</td><td>${fa(x.correct)}</td><td>${x.tests?fa(Math.round(x.correct/x.tests*100))+'٪':'—'}</td><td>${esc(x.note||'—')}</td></tr>`}).join('');
+ dayBlocks.push(`<section class="day-block"><div class="day-heading"><b>${esc(fmtDate(day))}</b><span>مجموع: ${fmtDuration(sec)} | ${fa(arr.length)} جلسه | ${fa(tests)} تست | ${fa(correct)} صحیح | دقت ${tests?fa(Math.round(correct/tests*100))+'٪':'—'}</span></div><table class="detail-table"><thead><tr><th>ردیف</th><th>شروع</th><th>درس و مبحث</th><th>مدت</th><th>تست</th><th>صحیح</th><th>دقت</th><th>یادداشت</th></tr></thead><tbody>${detailRows||'<tr><td colspan="8">فعالیتی برای این روز ثبت نشده است.</td></tr>'}</tbody></table></section>`);
+ }
+ const subjectRows=Object.entries(m.by).sort((a,b)=>b[1].seconds-a[1].seconds).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${fmtDuration(v.seconds)}</td><td>${fa(v.tests)}</td><td>${v.tests?fa(Math.round(v.correct/v.tests*100))+'٪':'—'}</td><td>${fa(v.sessions)}</td></tr>`).join('')||'<tr><td colspan="5">داده‌ای ثبت نشده است.</td></tr>';
+ $('weeklyPrint').innerHTML=`<div class="print-brandline"><div class="print-brandmark"><span>ay</span><b style="font:700 8pt Tahoma,sans-serif;letter-spacing:1px">STUDY SYSTEM</b></div><div class="print-brandcopy"><b>رَسا · RASA</b>سامانه مدیریت و تحلیل مطالعه <i>محصول اختصاصی برند ay</i></div></div><header class="report-hero"><div><div class="report-eyebrow">PERFORMANCE REPORT</div><h1>گزارش عملکرد مطالعه</h1><div class="print-meta">از ${esc(fmtDate(new Date(start+'T12:00:00')))} تا ${esc(fmtDate(new Date(end+'T12:00:00')))}</div></div><div class="report-stamp"><b>AY</b><small>EDITION</small></div></header><div class="report-generated">زمان تهیه گزارش: ${esc(new Date().toLocaleString('fa-IR'))}</div><div class="print-kpis">${kpis.map(([a,b],i)=>`<div class="print-kpi kpi-${i+1}"><small>${a}</small><b>${b}</b><span class="kpi-mark">${['◷','▦','％','✦'][i]}</span></div>`).join('')}</div><div class="print-summary"><b>خلاصه بازه</b><p>از مجموع ${fa(m.tests)} تست، ${fa(m.correct)} پاسخ صحیح ثبت شده است. ${top?'بیشترین زمان مطالعه مربوط به '+esc(top[0])+' بوده است.':'در این بازه جلسه‌ای ثبت نشده است.'}</p></div><h2 class="print-section-title">ریز فعالیت روزانه <small>DAILY ACTIVITY</small></h2>${dayBlocks.join('')}<h2 class="print-section-title">تحلیل درس‌ها <small>SUBJECT BREAKDOWN</small></h2><table class="subject-summary-table"><thead><tr><th>درس</th><th>زمان مطالعه</th><th>تست</th><th>دقت</th><th>جلسات</th></tr></thead><tbody>${subjectRows}</tbody></table><div class="print-footer"><span>رَسا · گزارش شخصی مطالعه</span><b>AY · © ${new Date().getFullYear()}</b></div>`;
+ return true;
+}
+$('printWeekly').addEventListener('click',()=>{if(renderWeeklyPrint()){toast('در پنجره چاپ، گزینه Save as PDF را انتخاب کن.');requestAnimationFrame(()=>window.print())}});
+function renderExtraDashboard(){
+ const todayList=sessionsFor(today()),seconds=sumSeconds(todayList),tests=todayList.reduce((a,x)=>a+x.tests,0),goal=Math.max(1,Number(data.goal)||360);
+ const hours=Array(24).fill(0);data.sessions.forEach(x=>{const h=new Date(x.startedAt).getHours();hours[h]+=x.seconds});const max=Math.max(1,...hours);$('hourlyChart').innerHTML=hours.map((v,h)=>`<div class="hour-col" title="${fa(h)}:۰۰ · ${fmtDuration(v)}"><i style="height:${Math.max(v?4:1,v/max*100)}%"></i><small>${h%3===0?fa(h):''}</small></div>`).join('');
+ const nonzero=hours.map((v,h)=>({v,h})).filter(x=>x.v).sort((a,b)=>b.v-a.v);$('hourlyInsight').textContent=nonzero.length?`بیشترین زمان ثبت‌شده در ساعت ${fa(nonzero[0].h)} تا ${fa((nonzero[0].h+1)%24)} بوده است. این الگو با ثبت جلسات بیشتر دقیق‌تر می‌شود.`:'هنوز داده‌ای برای استخراج الگوی ساعتی وجود ندارد.';
+ const sorted=todayList.slice().sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt));$('todayTimeline').innerHTML=sorted.length?sorted.map(x=>{const st=new Date(x.startedAt);return `<div class="timeline-item"><i style="--subject-color:${subjectColor(x.subject)}"></i><div><b>${st.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})} · ${esc(x.subject)}</b><span>${esc(x.topic||'بدون عنوان')} · ${fmtDuration(x.seconds)} · ${fa(x.tests)} تست</span></div></div>`}).join(''):'<div class="empty">هنوز فعالیتی برای امروز ثبت نشده است.</div>';
+}
+$('toggleHourly').addEventListener('click',()=>{const el=$('hourlyCard');el.hidden=!el.hidden;localStorage.setItem('rasa_hourly_hidden',el.hidden?'1':'0')});$('toggleTimeline').addEventListener('click',()=>{const el=$('timelineCard');el.hidden=!el.hidden;localStorage.setItem('rasa_timeline_hidden',el.hidden?'1':'0')});
+function exportStatsPoster(){const c=document.createElement('canvas');c.width=1200;c.height=1500;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1200,1500);g.addColorStop(0,'#102d38');g.addColorStop(1,'#101827');x.fillStyle=g;x.fillRect(0,0,1200,1500);x.fillStyle='#9cf0d8';x.font='italic bold 90px Georgia';x.fillText('ay',90,145);x.fillStyle='#fff';x.font='bold 54px Tahoma';x.fillText('RASA · گزارش عملکرد',90,260);const m=metricsFor(getPeriodSessions(7));const cards=[['مطالعه هفتگی',fmtDuration(m.seconds)],['تعداد تست',String(m.tests)],['میانگین دقت',m.accuracy===null?'—':Math.round(m.accuracy*100)+'٪'],['روزهای فعال',m.days+' از ۷']];cards.forEach((a,i)=>{let y=370+i*220;x.fillStyle='#ffffff12';x.fillRect(90,y,1020,170);x.fillStyle='#a8c4c6';x.font='30px Tahoma';x.fillText(a[0],130,y+62);x.fillStyle='#eafff8';x.font='bold 62px Tahoma';x.fillText(a[1],130,y+135)});x.fillStyle='#83f0d2';x.font='26px Tahoma';x.fillText('A PRODUCT BY ay',90,1410);c.toBlob(b=>{if(b)download(b,`rasa-stats-${today()}.png`)},'image/png')}
+$('exportPoster').addEventListener('click',exportStatsPoster);
+function renderHistory(){
+ $('historyCount').textContent=fa(data.sessions.length)+' جلسه';
+ $('historyRows').innerHTML=data.sessions.length?data.sessions.map(s=>{const d=new Date(s.startedAt);return `<tr><td>${esc(fmtDate(d))}</td><td>${d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.subject)}${s.topic?' · '+esc(s.topic):''}</td><td>${fmtDuration(s.seconds)}</td><td>${fa(s.tests)}</td><td>${s.tests?fa(Math.round(s.correct/s.tests*100))+'٪':'—'}</td><td>${esc(s.note||'—')}</td><td><button class="btn secondary small" data-edit="${esc(s.id)}">ویرایش</button> <button class="btn danger small" data-delete="${esc(s.id)}">حذف</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">هنوز جلسه‌ای ثبت نشده است.</td></tr>';
+ $('historyRows').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.edit)));
+ $('historyRows').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteSession(b.dataset.delete)));
+}
+function renderHeatmap(){
+ const host=$('heatmap');if(!host)return;
+ const totals=new Map();data.sessions.forEach(s=>totals.set(s.dayKey,(totals.get(s.dayKey)||0)+s.seconds));
+ const todayDate=new Date();todayDate.setHours(12,0,0,0);
+ const offset=(todayDate.getDay()+1)%7; // Saturday is first column-day.
+ const weekStart=new Date(todayDate);weekStart.setDate(weekStart.getDate()-offset);
+ const start=new Date(weekStart);start.setDate(start.getDate()-77); // Exactly twelve Saturday-to-Friday columns.
+ const cells=[];let total=0,active=0;
+ for(let i=0;i<84;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const key=dateKey(d);
+  if(d>todayDate){cells.push('<span class="heat-empty" aria-hidden="true"></span>');continue;}
+  const seconds=totals.get(key)||0,pct=data.goal>0?seconds/(data.goal*60):0;total+=seconds;if(seconds>0)active++;
+  const level=seconds===0?0:pct<.25?1:pct<.5?2:pct<1?3:4;
+  const title=`${fmtDate(d)} · ${fmtDuration(seconds)} مطالعه · ${Math.round(pct*100)}٪ هدف`;
+  cells.push(`<button type="button" class="heat-cell heat${level}" data-heat-day="${key}" title="${esc(title)}" aria-label="${esc(title)}" aria-pressed="${key===selectedDay}"></button>`);
+ }
+ host.innerHTML=cells.join('');
+ $('heatTotal').textContent=`${fmtDuration(total)} · ${fa(active)} روز فعال`;
+}
+
+
+// Rasa Intelligence: local, data-grounded assistant (no external transmission)
+const INTEL_CHAT_KEY='rasa_intel_chat_v1';
+let intelChat=[];
+function intelPeriod(){const v=$('intelRange')?.value||'30';if(v==='all')return data.sessions.slice();const days=Number(v)||30;const start=dateKey(new Date(Date.now()-(days-1)*86400000));return data.sessions.filter(s=>s.dayKey>=start&&s.dayKey<=today());}
+function intelMetrics(){const list=intelPeriod(),m=metricsFor(list);return {...m,list};}
+function renderIntelOverview(){const m=intelMetrics();$('intelKpis').innerHTML=[['زمان مطالعه',fmtDuration(m.seconds)],['جلسات',fa(m.list.length)],['تعداد تست',fa(m.tests)],['دقت تست',m.accuracy===null?'—':fa(Math.round(m.accuracy*100))+'٪'],['روزهای فعال',fa(m.days)],['درس‌های فعال',fa(Object.keys(m.by).length)]].map(([a,b])=>`<div class="intel-kpi"><small>${a}</small><b>${b}</b></div>`).join('');$('intelDataStatus').textContent=`${fa(m.list.length)} جلسه در داده‌های انتخابی`;}
+function intelDiagnosis(){const m=intelMetrics(),entries=Object.entries(m.by),issues=[],recs=[];if(!m.list.length){issues.push(['داده کافی نیست','هنوز جلسه‌ای در بازه انتخابی ثبت نشده است.']);recs.push(['شروع ثبت داده','چند جلسه مطالعه ثبت کن تا تحلیل معنادار شود.']);return {m,issues,recs};}
+ if(m.days<Math.min(4,Number($('intelRange').value)||4))issues.push(['نمونه محدود','تعداد روزهای فعال برای نتیجه‌گیری درباره استمرار کم است.']);
+ const qualified=entries.filter(([,v])=>v.tests>=5);const low=qualified.slice().sort((a,b)=>a[1].correct/a[1].tests-b[1].correct/b[1].tests)[0];if(low&&low[1].correct/low[1].tests<.65){issues.push(['دقت پایین‌تر','دقت '+low[0]+' در داده‌های ثبت‌شده '+fa(Math.round(low[1].correct/low[1].tests*100))+'٪ است؛ فقط '+fa(low[1].tests)+' تست مبنای این شاخص است.']);recs.push(['بررسی پاسخ‌های غلط '+low[0],'چند تست اخیر را از نظر ضعف علمی، بی‌دقتی و کمبود زمان دسته‌بندی کن.']);}
+ const top=entries.slice().sort((a,b)=>b[1].seconds-a[1].seconds)[0];if(top)recs.push(['بازبینی توزیع زمان','بیشترین زمان این بازه برای '+top[0]+' بوده؛ با هدف‌ها و نیاز درسی‌ات مقایسه کن.']);
+ if(m.days>1){const daily={};m.list.forEach(s=>daily[s.dayKey]=(daily[s.dayKey]||0)+s.seconds);const vals=Object.values(daily),avg=vals.reduce((a,b)=>a+b,0)/vals.length,cv=avg?Math.sqrt(vals.reduce((a,b)=>a+(b-avg)**2,0)/vals.length)/avg:0;if(cv>.7){issues.push(['نوسان ساعت مطالعه','میزان مطالعه بین روزهای فعال نوسان زیادی دارد؛ این شاخص به‌تنهایی علت را مشخص نمی‌کند.']);recs.push(['بررسی ثبات روزانه','ببین چه عواملی باعث تفاوت زیاد ساعات مطالعه روزهای مختلف شده‌اند.']);}}
+ if(!m.tests)issues.push(['بدون داده تست','در این بازه نتیجه تستی ثبت نشده و تحلیل کیفیت تست‌زنی ممکن نیست.']);
+ if(!issues.length)issues.push(['الگوی هشداردهنده مشخص نشد','با داده فعلی نشانه برجسته‌ای شناسایی نشد؛ این به معنی تضمین عملکرد نیست.']);if(!recs.length)recs.push(['ادامه ثبت منظم','برای تشخیص روند واقعی، ثبت جلسات و نتیجه تست‌ها را ادامه بده.']);return {m,issues,recs};}
+function renderIntelDiagnosis(){const {issues,recs}=intelDiagnosis();$('intelIssues').innerHTML=issues.map(([a,b])=>`<div class="intel-issue"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');$('intelRecommendations').innerHTML=recs.map(([a,b])=>`<div class="intel-rec"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');}
+function addIntelMessage(role,text){intelChat.push({role,text,at:Date.now()});if(intelChat.length>60)intelChat=intelChat.slice(-60);localStorage.setItem(INTEL_CHAT_KEY,JSON.stringify(intelChat));renderIntelMessages();}
+function renderIntelMessages(){const host=$('intelMessages');host.innerHTML=intelChat.map(m=>`<div class="chat-msg ${m.role==='user'?'user':'assistant'}">${m.role==='assistant'?'<span class="chat-avatar">✦</span>':''}<div><b>${m.role==='user'?'تو':'دستیار رَسا'}</b><p>${esc(m.text)}</p></div></div>`).join('');host.scrollTop=host.scrollHeight;}
+function answerIntel(q){
+ const {m,issues,recs}=intelDiagnosis();
+ const raw=String(q||'').trim();
+ const t=raw.toLowerCase().replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[‌]/g,' ');
+ const entries=Object.entries(m.by).sort((a,b)=>b[1].seconds-a[1].seconds);
+ const daily={};m.list.forEach(s=>daily[s.dayKey]=(daily[s.dayKey]||0)+s.seconds);
+ const dayRows=Object.entries(daily).sort((a,b)=>a[0].localeCompare(b[0]));
+ const avgDay=m.days?m.seconds/m.days:0,avgSession=m.list.length?m.seconds/m.list.length:0;
+ const subject=entries.find(([n])=>t.includes(String(n).toLowerCase()));
+ const top=entries[0],bestDay=dayRows.slice().sort((a,b)=>b[1]-a[1])[0];
+ const hourBuckets=Array(24).fill(0);m.list.forEach(s=>{const d=new Date(s.startedAt);if(!isNaN(d))hourBuckets[d.getHours()]+=s.seconds;});
+ const bestHour=hourBuckets.indexOf(Math.max(...hourBuckets));
+ const pct=n=>fa(Math.round(n*100))+'٪';
+ const subjectRows=entries.map(([n,v])=>`${n}: ${fmtDuration(v.seconds)} مطالعه، ${fa(v.sessions)} جلسه، ${fa(v.tests)} تست${v.tests?' با دقت '+pct(v.correct/v.tests):' و بدون نتیجه تست ثبت‌شده'}`).join('\n');
+ const intro=(s)=>s+'\n\n';
+ if(/^(سلام|درود|hi|hello|خوبی|چطوری)[!؟. ]*$/.test(t))return 'سلام، خوش آمدی. من آماده‌ام عملکرد ثبت‌شده‌ات را بررسی کنم. می‌توانیم از وضعیت کلی شروع کنیم یا مستقیم سراغ یک درس، تعداد تست‌ها، روند مطالعه و مقایسه بازه‌ها بریم.';
+ if(/چه کار|چه قابلیت|چه سوال|چی می تونی|چه چیزی می تونی|راهنما/.test(t))return 'می‌توانم بر اساس اطلاعاتی که در رَسا ثبت کرده‌ای، زمان مطالعه، تعداد جلسات، تست‌ها و دقت پاسخ‌ها را تحلیل کنم؛ عملکرد درس‌ها را با هم مقایسه کنم؛ روند روزانه و هفتگی را بررسی کنم؛ و پیشنهادهایی بدم که مستقیماً به داده‌ها متکی باشن. برای تحلیل دقیق‌تر، ثبت تعداد تست و پاسخ صحیح در کنار زمان مطالعه خیلی کمک می‌کنه.';
+ if(!m.list.length)return 'در بازه‌ای که انتخاب کرده‌ای هنوز جلسه‌ای ثبت نشده؛ بنابراین فعلاً داده‌ای برای تحلیل ندارم. چند جلسه مطالعه ثبت کن و اگر تست زده‌ای، تعداد کل و پاسخ‌های صحیح را هم وارد کن تا بتونم ارزیابی دقیق‌تری ارائه بدم.';
+ const hasCompare=/مقایسه|هفته قبل|ماه قبل|بازه قبل|دوره قبل|نسبت به قبل/.test(t);
+ if(hasCompare){
+  const val=$('intelRange')?.value||'30';
+  if(val==='all')return 'برای مقایسه، باید دو بازه هم‌اندازه داشته باشیم. چون «تمام سوابق» نقطه شروع مشخصی نداره، بازه ۷، ۳۰ یا ۹۰ روزه را انتخاب کن تا با دوره بلافاصله قبلش مقایسه کنم.';
+  const days=Number(val)||30,cur=metricsFor(getPeriodSessions(days)),prev=metricsFor(getPeriodSessions(days,days));
+  const change=(a,b,label)=>{if(!b)return a?`${label} در بازه فعلی ثبت شده، اما در بازه قبلی داده‌ای وجود نداشته؛ درصد تغییر قابل محاسبه نیست.`:`برای ${label} در هیچ‌یک از دو بازه داده‌ای ثبت نشده.`;const d=(a-b)/b*100;return `${label}: ${d>0?'افزایش':d<0?'کاهش':'بدون تغییر'} ${fa(Math.abs(Math.round(d)))}٪.`;};
+  let out=`برای مقایسه منصفانه، دو بازه ${fa(days)} روزه را کنار هم گذاشتم.\n\nبازه فعلی: ${fmtDuration(cur.seconds)} مطالعه، ${fa(cur.tests)} تست و ${fa(cur.days)} روز فعال${cur.accuracy===null?'':' با دقت '+pct(cur.accuracy)}.\nبازه قبلی: ${fmtDuration(prev.seconds)} مطالعه، ${fa(prev.tests)} تست و ${fa(prev.days)} روز فعال${prev.accuracy===null?'':' با دقت '+pct(prev.accuracy)}.\n\n${change(cur.seconds,prev.seconds,'زمان مطالعه')}\n${change(cur.tests,prev.tests,'تعداد تست')}\n${change(cur.days,prev.days,'روزهای فعال')}`;
+  if(cur.accuracy!==null&&prev.accuracy!==null){const d=(cur.accuracy-prev.accuracy)*100;out+=`\nدقت تست: ${d>0?'افزایش':d<0?'کاهش':'بدون تغییر'} ${fa(Math.abs(Math.round(d)))} واحد درصد.`;}else out+='\nدقت تست در هر دو بازه قابل مقایسه نیست؛ برای یکی از دوره‌ها نتیجه تست کافی ثبت نشده است.';
+  out+='\n\nاین مقایسه تغییرات ثبت‌شده را نشون می‌ده، نه لزوماً علت آن‌ها. برای ارزیابی کیفیت پیشرفت، بهتر است زمان مطالعه را در کنار دقت تست و تعداد روزهای فعال بررسی کنیم.';
+  return out;
+ }
+ if(subject){
+  const v=subject[1],share=m.seconds?v.seconds/m.seconds:0;
+  let out=`در بازه انتخابی، برای درس ${subject[0]}، ${fmtDuration(v.seconds)} مطالعه در ${fa(v.sessions)} جلسه ثبت شده. این مقدار ${pct(share)} از کل زمان مطالعه‌ات را تشکیل می‌ده.\n\n`;
+  out+=v.tests?`از ${fa(v.tests)} تست ثبت‌شده، ${fa(v.correct)} پاسخ صحیح بوده و دقت محاسبه‌شده ${pct(v.correct/v.tests)} است.`:'برای این درس هنوز نتیجه تست ثبت نشده؛ بنابراین فعلاً می‌توانم درباره زمان مطالعه و تعداد جلسات نظر بدم، نه میزان تسلط.';
+  out+=`\nمیانگین زمان هر جلسه ${fmtDuration(v.seconds/Math.max(1,v.sessions))} بوده.`;
+  if(v.tests>0&&v.tests<10)out+='\nتعداد تست‌ها هنوز کم است؛ بهتر است این درصد را شاخص قطعی تسلط در نظر نگیری.';
+  out+='\n\nبرای تصمیم بهتر، این آمار را با هدفی که برای این درس داری و میزان تسلطت به مباحث مقایسه کن.';
+  return out;
+ }
+ if(/خلاصه|عملکرد|وضعیت|گزارش|چطور پیش رفتم/.test(t)){
+  let out=`در بازه انتخابی، ${fmtDuration(m.seconds)} مطالعه در ${fa(m.list.length)} جلسه و ${fa(m.days)} روز فعال ثبت کرده‌ای. میانگین مطالعه در روزهای فعال ${fmtDuration(avgDay)} و میانگین مدت هر جلسه ${fmtDuration(avgSession)} بوده.\n\n`;
+  out+=m.tests?`در مجموع ${fa(m.tests)} تست ثبت شده که ${fa(m.correct)} موردش صحیح بوده؛ دقت کلی ${pct(m.accuracy)} است.`:'هنوز نتیجه تستی ثبت نشده؛ در نتیجه ارزیابی کیفیت تست‌زنی ممکن نیست.';
+  if(top)out+=`\nبیشترین زمان به ${top[0]} اختصاص داشته (${fmtDuration(top[1].seconds)}).`;
+  if(bestDay)out+=`\nپربارترین روزِ ثبت‌شده ${fmtDate(new Date(bestDay[0]+'T12:00:00'))} بوده، با ${fmtDuration(bestDay[1])} مطالعه.`;
+  out+='\n\nبرداشت من: این آمار تصویر خوبی از حجم و توزیع مطالعه می‌ده، اما به‌تنهایی کیفیت یادگیری را مشخص نمی‌کنه. برای قضاوت دقیق‌تر باید روند دقت تست‌ها و وضعیت مباحث را هم دنبال کنیم.';
+  return out;
+ }
+ if(/دقت|تست|تست زنی|صحیح|غلط|درصد/.test(t)){
+  let out=`در بازه انتخابی ${fa(m.tests)} تست ثبت شده و ${fa(m.correct)} پاسخ صحیح داشته‌ای`;
+  out+=m.accuracy===null?'. هنوز دقت قابل محاسبه نیست.':`؛ دقت کلی ${pct(m.accuracy)} است.`;
+  if(m.tests<10)out+='\nتعداد تست‌ها برای نتیجه‌گیری درباره روند عملکرد محدود است؛ با ثبت نمونه‌های بیشتر، تحلیل قابل اتکاتر می‌شود.';
+  out+=`\nنرخ ثبت تست به ازای هر ساعت مطالعه ${m.seconds?fa((m.tests/(m.seconds/3600)).toFixed(1)):'—'} تست بوده.`;
+  out+='\n\nنکته مهم اینه که درصد به‌تنهایی علت اشتباه‌ها را مشخص نمی‌کنه. برای تحلیل دقیق‌تر باید نوع خطاها را هم ثبت کنیم: ضعف علمی، بی‌دقتی، خطای محاسباتی یا کمبود زمان.';
+  return out;
+ }
+ if(/بهترین روز|پربارترین روز|ضعیف.?ترین روز|کمترین مطالعه|بیشترین مطالعه روز/.test(t)){
+  const least=dayRows.slice().sort((a,b)=>a[1]-b[1])[0];
+  return `در بین روزهایی که برایشان مطالعه ثبت شده، بیشترین زمان مربوط به ${bestDay?fmtDate(new Date(bestDay[0]+'T12:00:00'))+' با '+fmtDuration(bestDay[1]):'—'} است.\nکمترین زمان هم مربوط به ${least?fmtDate(new Date(least[0]+'T12:00:00'))+' با '+fmtDuration(least[1]):'—'} بوده.\n\nروزهای بدون ثبت در این مقایسه وارد نشده‌اند؛ بنابراین این نتیجه فقط روزهای فعال را با هم مقایسه می‌کنه.`;
+ }
+ if(/ساعت|صبح|ظهر|شب|چه زمانی|چه موقع/.test(t)){
+  if(!hourBuckets.some(Boolean))return 'زمان شروع معتبری برای جلسات ثبت‌شده پیدا نکردم.';
+  return `بر اساس ساعت شروع جلسات، بیشترین زمان مطالعه در بازه ${fa(String(bestHour).padStart(2,'0'))} تا ${fa(String((bestHour+1)%24).padStart(2,'0'))} ثبت شده (${fmtDuration(hourBuckets[bestHour])}).\n\nاین محاسبه مدت هر جلسه را به ساعت شروعش نسبت می‌ده؛ بنابراین اگر جلسه‌ای چند ساعت طول کشیده باشد، توزیع ساعتی دقیق نیست و باید تقریبی در نظر گرفته بشه.`;
+ }
+ if(/موضوع|مبحث|مباحث|تاپیک/.test(t)){
+  const topics={};m.list.forEach(s=>{const name=(s.topic||'').trim();if(!name)return;const x=topics[name]||(topics[name]={seconds:0,tests:0,correct:0,sessions:0});x.seconds+=s.seconds;x.tests+=s.tests;x.correct+=s.correct;x.sessions++;});
+  const rows=Object.entries(topics).sort((a,b)=>b[1].seconds-a[1].seconds);
+  if(!rows.length)return 'در جلسات این بازه نام مبحث ثبت نشده. اگر هنگام ثبت مطالعه، فیلد مبحث را هم تکمیل کنی، می‌توانم زمان و نتیجه تست هر مبحث را جداگانه بررسی کنم.';
+  return 'از مباحثی که نامشون ثبت شده، این موارد بیشترین زمان مطالعه را داشته‌اند:\n\n'+rows.slice(0,10).map(([n,v])=>`• ${n}: ${fmtDuration(v.seconds)} مطالعه، ${fa(v.sessions)} جلسه${v.tests?'، '+fa(v.tests)+' تست با دقت '+pct(v.correct/v.tests):''}`).join('\n')+'\n\nاین رتبه‌بندی بر اساس زمان ثبت‌شده است و لزوماً به معنی تسلط بیشتر یا اهمیت بالاتر اون مبحث نیست.';
+ }
+ if(/ریز روز|روز به روز|هر روز|گزارش روزانه|فعالیت روزانه/.test(t))return 'خلاصه روزهای دارای ثبت در بازه انتخابی:\n\n'+dayRows.slice(-14).map(([d,v])=>`• ${fmtDate(new Date(d+'T12:00:00'))}: ${fmtDuration(v)}`).join('\n')+'\n\nروزهایی که جلسه‌ای برای آنون ثبت نشده در این فهرست نمایش داده نمی‌شن.';
+ if(/طولانی.?ترین جلسه|بزرگ.?ترین جلسه|بیشترین مدت جلسه/.test(t)){
+  const longest=m.list.slice().sort((a,b)=>b.seconds-a.seconds)[0];
+  return longest?`طولانی‌ترین جلسه ثبت‌شده مربوط به درس ${longest.subject} بوده و ${fmtDuration(longest.seconds)} طول کشیده. تاریخ جلسه ${fmtDate(new Date(longest.dayKey+'T12:00:00'))} است${longest.topic?' و مبحث آن '+longest.topic+' بوده':''}.\n\nطولانی بودن جلسه به‌تنهایی نشانه بازدهی بیشتر نیست؛ کیفیت تمرکز و نتیجه کار هم اهمیت داره.`:'جلسه‌ای برای بررسی وجود ندارد.';
+ }
+ if(/چرا|علت|دلیل/.test(t))return 'اطلاعات فعلی می‌تونن نشون بدن چه تغییری رخ داده، اما برای تعیین علت کافی نیستند. مثلاً از کاهش دقت به‌تنهایی نمی‌توان فهمید مشکل از ضعف مفهومی بوده یا بی‌دقتی و کمبود زمان.\n\nمواردی که فعلاً از داده‌ها قابل مشاهده‌اند:\n'+issues.map(([a,b])=>'• '+a+': '+b).join('\n')+'\n\nاگر نوع اشتباه‌ها یا توضیح کوتاهی از هر جلسه را ثبت کنی، می‌توانیم علت‌ها را دقیق‌تر بررسی کنیم.';
+ if(/درس.?ها|همه درس|تفکیک درس|آمار درس|مقایسه درس/.test(t))return 'تفکیک درس‌ها در بازه انتخابی:\n\n'+(subjectRows||'هنوز داده‌ای ثبت نشده است.')+'\n\nبرای مقایسه منصفانه، زمان مطالعه را در کنار تعداد تست و دقت هر درس ببین؛ زمان بیشتر الزاماً به معنی عملکرد بهتر نیست.';
+ if(/مشکل|ضعف|افت|بهبود|پیشنهاد|تشخیص|چه کار کنم|چه کار کنم/.test(t))return 'با توجه به داده‌های فعلی، این موارد ارزش بررسی دارند:\n\n'+issues.map(([a,b])=>'• '+a+': '+b).join('\n')+'\n\nپیشنهادهای عملی:\n'+recs.map(([a,b])=>'• '+a+': '+b).join('\n')+'\n\nاین‌ها نشانه‌های آماری‌اند، نه تشخیص قطعی علت افت یا پیشرفت. بهتر است یک تغییر کوچک را اجرا کنی و نتیجه‌اش را در بازه بعد بسنجیم.';
+ if(/میانگین|ثبات|نوسان|منظم|استمرار/.test(t)){
+  const vals=dayRows.map(x=>x[1]),sd=vals.length?Math.sqrt(vals.reduce((a,b)=>a+(b-avgDay)**2,0)/vals.length):0,cv=avgDay?sd/avgDay:0;
+  return `در روزهایی که مطالعه ثبت کرده‌ای، میانگین زمان مطالعه ${fmtDuration(avgDay)} بوده. انحراف معیار ${fmtDuration(sd)} و ضریب نوسان ${fa(Math.round(cv*100))}٪ است.\n\n${cv<.35?'زمان مطالعه بین روزهای فعال نسبتاً یکنواخت بوده.':cv<.7?'مقدار مطالعه بین روزهای فعال نوسان متوسطی داشته.':'تفاوت زمان مطالعه بین روزهای فعال قابل توجهه و بهتر است علتش را بررسی کنی.'}\n\nتوجه کن که روزهای بدون ثبت در این محاسبه لحاظ نشده‌اند؛ پس این شاخص فقط ثبات بین روزهای فعال را می‌سنجه.`;
+ }
+ if(/جلسه|سوابق|فعالیت/.test(t))return `در بازه انتخابی ${fa(m.list.length)} جلسه ثبت شده؛ مجموع زمان مطالعه ${fmtDuration(m.seconds)} و میانگین هر جلسه ${fmtDuration(avgSession)} بوده. این جلسات در ${fa(m.days)} روز مختلف ثبت شده‌اند.`;
+ return 'می‌توانم بر اساس سوابق رَسا به پرسش‌های مربوط به عملکردت پاسخ بدم. مثلاً می‌توانی بپرسی:\n\n• در این بازه چطور پیش رفتم؟\n• عملکرد فیزیکم را تحلیل کن.\n• دقت تست‌هام چه تغییری کرده؟\n• مطالعه‌ام نسبت به بازه قبل چقدر فرق کرده؟\n• کدوم روزها و درس‌ها بیشترین زمان را داشته‌اند؟\n• چه نقاطی نیاز به بررسی دارند؟\n\nاگر سؤال درباره موضوعی خارج از اطلاعات ثبت‌شده باشد، صریح می‌گم که داده کافی ندارم؛ عدد یا علت حدسی ارائه نمی‌کنم.';
+}
+const RASA_AI_ENDPOINT='https://script.google.com/macros/s/AKfycbx0vPed8mb3O8HBa-2HHgidzVHmnLloKKfI7wxdNKQJO9tyI-jC1uoYfvGZ9oCTkTkjXw/exec';
+function buildIntelContext(){
+ const m=intelMetrics();
+ const sessions=m.list.slice(0,120).reverse().map(s=>({
+  date:s.dayKey,startedAt:s.startedAt,subject:s.subject,topic:s.topic||'',
+  studySeconds:s.seconds,tests:s.tests,correct:s.correct,note:s.note||''
+ }));
+ return {
+  selectedRange:$('intelRange')?.value||'30',
+  summary:{sessions:m.list.length,studySeconds:m.seconds,tests:m.tests,correct:m.correct,accuracy:m.accuracy,activeDays:m.days,subjects:Object.keys(m.by).length},
+  subjects:Object.entries(m.by).map(([name,v])=>({name,studySeconds:v.seconds,sessions:v.sessions,tests:v.tests,correct:v.correct})),
+  sessions:sessions,
+  truncated:m.list.length>sessions.length
+ };
+}
+let intelBusy=false;
+async function submitIntelQuestion(q){
+ q=(q||'').trim();if(!q||intelBusy)return;
+ intelBusy=true;
+ const form=$('intelForm'),button=form.querySelector('button[type="submit"]');
+ const promptButtons=[...document.querySelectorAll('[data-prompt]')];
+ button.disabled=true;button.textContent='در حال دریافت پاسخ…';
+ promptButtons.forEach(b=>b.disabled=true);
+ $('intelDataStatus').textContent='در حال ارتباط با Gemini';
+ addIntelMessage('user',q);
+ try{
+  const previous=intelChat.slice(0,-1).slice(-10).map(x=>({role:x.role,text:x.text}));
+  const payload={message:q,history:previous,context:buildIntelContext()};
+  const response=await fetch(RASA_AI_ENDPOINT,{
+   method:'POST',mode:'cors',credentials:'omit',
+   headers:{'Content-Type':'text/plain;charset=UTF-8'},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.error||('خطای سرور '+response.status));
+  const answer=String(result.answer||'').trim();
+  if(!answer)throw new Error('پاسخ خالی از سرور دریافت شد.');
+  addIntelMessage('assistant',answer);
+  $('intelDataStatus').textContent='پاسخ از Gemini دریافت شد';
+ }catch(error){
+  const reason=String(error.message||error);
+  const fallback=answerIntel(q);
+  addIntelMessage('assistant',`در حال حاضر اتصال به هوش مصنوعی برقرار نشد؛ این پاسخ از تحلیلگر داخلی رَسا تولید شده است.\n\n${fallback}\n\nجزئیات خطا: ${reason}`);
+  $('intelDataStatus').textContent='اتصال Gemini ناموفق؛ تحلیل محلی فعال است';
+ }finally{
+  intelBusy=false;
+  button.disabled=false;button.textContent='ارسال سؤال ↑';
+  promptButtons.forEach(b=>b.disabled=false);
+ }
+}
+
+function initIntel(){try{const saved=JSON.parse(localStorage.getItem(INTEL_CHAT_KEY)||'[]');if(Array.isArray(saved))intelChat=saved.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.text==='string').slice(-60);}catch(e){intelChat=[];}renderIntelOverview();renderIntelDiagnosis();renderIntelMessages();}
+$('intelAnalyze').addEventListener('click',()=>{renderIntelOverview();renderIntelDiagnosis();addIntelMessage('assistant','تحلیل بازه به‌روزرسانی شد. '+answerIntel('عملکرد این بازه‌ام را خلاصه کن'));});
+$('intelRange').addEventListener('change',()=>{renderIntelOverview();renderIntelDiagnosis();});
+$('intelForm').addEventListener('submit',e=>{e.preventDefault();const q=$('intelQuestion').value;$('intelQuestion').value='';submitIntelQuestion(q);});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>submitIntelQuestion(b.dataset.prompt)));
+$('intelClear').addEventListener('click',()=>{if(!confirm('گفت‌وگوی ذخیره‌شده پاک شود؟'))return;intelChat=[];localStorage.removeItem(INTEL_CHAT_KEY);renderIntelMessages();});
+
+function renderAll(){
+ renderStats();drawCalendar('full');drawDayDetails();renderReports();renderSubjectAnalysis();renderHistory();renderHeatmap();renderExtraDashboard();renderIntelOverview();renderIntelDiagnosis();renderWeeklyPrint();$('goalInput').value=data.goal;
+}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='calendar'){drawCalendar('full');drawDayDetails()} }
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+$('start').addEventListener('click',startTimer);$('pause').addEventListener('click',pauseTimer);$('finish').addEventListener('click',finishTimer);
+$('fullPrev').onclick=()=>{calendarAnchor.setMonth(calendarAnchor.getMonth()-1);drawCalendar('full')};
+$('fullNext').onclick=()=>{calendarAnchor.setMonth(calendarAnchor.getMonth()+1);drawCalendar('full')};
+$('saveGoal').onclick=()=>{const n=safeNum($('goalInput').value,1,1440);if(!n){toast('هدف باید بین ۱ تا ۱۴۴۰ دقیقه باشد.');return}data.goal=n;persist();renderStats();$('goalText').textContent='هدف '+fa(Math.floor(n/60))+' ساعت';toast('هدف روزانه ذخیره شد.')};
+function openManual(){
+ $('manualSubject').innerHTML=SUBJECTS.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('manualDate').value=today();$('manualTime').value='';$('manualSubject').value=$('subject').value;
+ $('manualTopic').value='';$('manualHours').value='1';$('manualMinutes').value='0';$('manualNote').value='';
+ $('manualModal').classList.add('show');
+}
+function closeManual(){$('manualModal').classList.remove('show')}
+$('manualAdd').addEventListener('click',openManual);
+$('cancelManual').addEventListener('click',closeManual);
+$('manualModal').addEventListener('click',e=>{if(e.target===$('manualModal'))closeManual()});
+$('saveManual').addEventListener('click',()=>{
+ const day=$('manualDate').value,h=safeNum($('manualHours').value,0,168),m=safeNum($('manualMinutes').value,0,59);
+ const seconds=h*3600+m*60;
+ if(!day||Number.isNaN(Date.parse(day+'T12:00:00'))){toast('تاریخ مطالعه را بررسی کن.');return}
+ if(seconds<60||seconds>604800){toast('مدت مطالعه باید حداقل یک دقیقه و حداکثر ۱۶۸ ساعت باشد.');return}
+ const time=$('manualTime').value||'12:00',startedAt=new Date(day+'T'+time+':00');
+ if(Number.isNaN(startedAt.getTime())){toast('ساعت شروع معتبر نیست.');return}
+ const session=normalizeSession({id:makeId(),dayKey:day,startedAt:startedAt.toISOString(),subject:$('manualSubject').value,topic:$('manualTopic').value.trim(),seconds,tests:0,correct:0,note:$('manualNote').value.trim()});
+ if(!session){toast('اطلاعات جلسه معتبر نیست.');return}
+ data.sessions.unshift(session);persist();closeManual();selectedDay=day;calendarAnchor=new Date(day+'T12:00:00');calendarAnchor.setDate(1);renderAll();openPostTests(session.id);toast('مطالعه دستی ثبت شد.');
+});
+$('dailyRange').addEventListener('change',renderDailyRows);
+let postTestsSessionId=null;
+function openPostTests(id){postTestsSessionId=id;$('postTests').value='0';$('postCorrect').value='0';$('postTestsModal').classList.add('show');}
+function closePostTests(){ $('postTestsModal').classList.remove('show');postTestsSessionId=null; }
+$('skipPostTests').onclick=closePostTests;$('postTestsModal').addEventListener('click',e=>{if(e.target===$('postTestsModal'))closePostTests()});
+$('savePostTests').onclick=()=>{const s=data.sessions.find(x=>x.id===postTestsSessionId);if(!s){closePostTests();return}const tests=safeNum($('postTests').value),correct=safeNum($('postCorrect').value);if(correct>tests){toast('پاسخ صحیح نمی‌تواند بیشتر از تعداد تست باشد.');return}s.tests=tests;s.correct=correct;persist();closePostTests();renderAll();toast(tests?'نتیجه تست به جلسه اضافه شد.':'جلسه بدون تست ذخیره شد.');};
+function openEdit(id){const s=data.sessions.find(x=>x.id===id);if(!s)return;editingId=id;$('editSubject').innerHTML=SUBJECTS.map(x=>`<option>${esc(x)}</option>`).join('');$('editSubject').value=s.subject;$('editTopic').value=s.topic;$('editTests').value=s.tests;$('editCorrect').value=s.correct;$('editNote').value=s.note;$('editModal').classList.add('show')}
+function closeEdit(){$('editModal').classList.remove('show');editingId=null}
+$('cancelEdit').onclick=closeEdit;$('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))closeEdit()});
+$('saveEdit').onclick=()=>{const s=data.sessions.find(x=>x.id===editingId);if(!s)return;const tests=safeNum($('editTests').value),correct=safeNum($('editCorrect').value);if(correct>tests){toast('پاسخ صحیح نمی‌تواند بیشتر از تعداد تست باشد.');return}s.subject=$('editSubject').value;s.topic=$('editTopic').value.trim().slice(0,100);s.tests=tests;s.correct=correct;s.note=$('editNote').value.trim().slice(0,240);persist();closeEdit();renderAll();toast('تغییرات ذخیره شد.')};
+function deleteSession(id){if(!confirm('این جلسه برای همیشه حذف شود؟'))return;data.sessions=data.sessions.filter(s=>s.id!==id);persist();renderAll();toast('جلسه حذف شد.')}
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});download(blob,`rasa-backup-${today()}.json`);toast('فایل پشتیبان آماده شد.')};
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+$('restore').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||obj.version!==3||!Array.isArray(obj.sessions))throw Error('invalid');const sessions=obj.sessions.map(normalizeSession).filter(Boolean);if(!confirm(`تعداد ${fa(sessions.length)} جلسه از فایل بازیابی و جایگزین اطلاعات فعلی شود؟`))return;data={version:3,goal:safeNum(obj.goal,1,1440)||360,sessions,timer:null};persist();renderAll();updateTimerUI();toast('بازیابی با موفقیت انجام شد.')}catch(err){toast('فایل پشتیبان معتبر نیست یا قابل خواندن نیست.')}finally{e.target.value=''}};
+$('csv').onclick=()=>{const rows=[['تاریخ','ساعت شروع','درس','مبحث','مدت ثانیه','تعداد تست','پاسخ صحیح','یادداشت'],...data.sessions.map(s=>[fmtDate(new Date(s.startedAt)),new Date(s.startedAt).toLocaleTimeString('fa-IR'),s.subject,s.topic,s.seconds,s.tests,s.correct,s.note])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),`rasa-sessions-${today()}.csv`)};
+$('clear').onclick=()=>{if(!confirm('همه جلسات و جلسه در حال اجرا حذف شوند؟ این کار قابل بازگشت نیست.'))return;data.sessions=[];data.timer=null;persist();updateTimerUI();renderAll();toast('سوابق حذف شدند.')};
+function updateHeader(){const d=new Date();$('clock').textContent=[pad(d.getHours()),pad(d.getMinutes()),pad(d.getSeconds())].join(':');$('todayDate').textContent=d.toLocaleDateString('fa-IR',{day:'numeric',month:'short'});$('todayLabel').textContent=d.toLocaleDateString('fa-IR',{weekday:'long'})}
+$('subjectRange').addEventListener('change',renderSubjectAnalysis);
+$('heatmap').addEventListener('click',e=>{const btn=e.target.closest('[data-heat-day]');if(!btn)return;selectedDay=btn.dataset.heatDay;calendarAnchor=new Date(selectedDay+'T12:00:00');calendarAnchor.setDate(1);showPage('calendar');drawCalendar('full');drawDayDetails();renderHeatmap()});
+
+load();initIntel();$('reportTo').value=today();const reportDefault=new Date();reportDefault.setDate(reportDefault.getDate()-6);$('reportFrom').value=dateKey(reportDefault);$('hourlyCard').hidden=localStorage.getItem('rasa_hourly_hidden')==='1';$('timelineCard').hidden=localStorage.getItem('rasa_timeline_hidden')==='1';updateHeader();setInterval(updateHeader,1000);updateTimerUI();renderAll();setInterval(()=>{if(data.timer?.running){$('timer').textContent=fmtClock(currentElapsed())}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&data.timer?.running)persist();else if(document.visibilityState==='visible')updateTimerUI()});
+window.addEventListener('pagehide',()=>{if(data.timer)persist()});
+</script></body></html>
